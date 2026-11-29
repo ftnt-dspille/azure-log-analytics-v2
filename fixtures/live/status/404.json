@@ -1,0 +1,7 @@
+{
+  "status": "404",
+  "op": "get_saved_searches",
+  "source": "live",
+  "error": "Request GET /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.OperationalInsights/workspaces/contoso-workspace/savedSearches/NoSuchSearch returned HTTP 404",
+  "path": "live Log Analytics or Resource Manager refusal"
+}

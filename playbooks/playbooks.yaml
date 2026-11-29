@@ -1,0 +1,143 @@
+# Use-case playbooks for the azure-log-analytics-v2 connector (v3.0.0).
+#
+#   1. Failed Sign-in Hunt   execute_query; branches on whether the KQL hunt returned rows. When it did, the
+#                            hunt is saved as a Log Analytics saved search (create_saved_searches).
+#
+# Every connector step carries a mock_result shaped like the live captures in fixtures/live/ (the
+# connector's output), wrapped in the production {data, status, message, operation} envelope, so
+# `fsrpb run-playbook <name> --mock` and the offline simulator run end to end without a workspace. Live runs
+# ignore mock_result and query the workspace.
+#
+# Live runs need the connector configured with an Entra ID app registration that can read the workspace
+# (Log Analytics Reader) and write saved searches (Log Analytics Contributor).
+
+collection: Sample - Azure Log Analytics v2 - 3.0.0
+description: >-
+  Use-case playbooks for the "Azure Log Analytics" v2 connector: a KQL hunt that
+  saves its query as a saved search when it finds rows. Clone these into your own
+  collection before editing; the sample collection is replaced on connector
+  upgrade.
+visible: true
+tags:
+  - azure-log-analytics-v2
+  - Microsoft
+  - azure
+
+playbooks:
+
+  - name: Failed Sign-in Hunt
+    description: >-
+      Runs a KQL hunt for failed sign-ins and branches on the row count. When the hunt returns rows the
+      query is saved as a Log Analytics saved search (replacing one with the same ID), so analysts can
+      rerun it from the portal. When it returns no rows nothing is saved.
+
+      Inputs: query (KQL text, default a failed sign-in summary of the SeedAuth_CL table), saved_search_id
+      (default AzureLogAnalyticsV2FailedSignIns), category and display_name (the saved search's labels).
+      Outputs: outcome (saved or no_rows), row_count, saved_search_id.
+    is_active: true
+    debug: true
+    parameters: [query, saved_search_id, category, display_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: Run Failed Sign-in Hunt
+        inputVariables:
+          - {name: query, type: string, label: KQL Query}
+          - {name: saved_search_id, type: string, label: Saved Search ID}
+          - {name: category, type: string, label: Category}
+          - {name: display_name, type: string, label: Display Name}
+        next: Resolve Inputs
+
+      - name: Resolve Inputs
+        type: set_variable
+        next: Run Hunt
+        vars:
+          query: "{{ vars.input.params.query | default('SeedAuth_CL | where ResultCode != 0 | summarize Failures = count() by Account, IPAddress | order by Failures desc', true) }}"
+          saved_search_id: "{{ vars.input.params.saved_search_id | default('AzureLogAnalyticsV2FailedSignIns', true) }}"
+          category: "{{ vars.input.params.category | default('Sign-in hunts', true) }}"
+          display_name: "{{ vars.input.params.display_name | default('Failed sign-ins (v2 hunt)', true) }}"
+
+      - name: Run Hunt
+        type: connector
+        next: Has Rows
+        connector: azure-log-analytics-v2
+        operation: execute_query
+        config: ''
+        params:
+          query: "{{ vars.query }}"
+        mock_result:
+          data:
+            tables:
+              - name: PrimaryResult
+                columns:
+                  - {name: Account, type: string}
+                  - {name: IPAddress, type: string}
+                  - {name: Failures, type: long}
+                rows:
+                  - [alice@example.com, 203.0.113.10, 7]
+                  - [bob@example.com, 203.0.113.11, 5]
+            primary_table: PrimaryResult
+            columns: [Account, IPAddress, Failures]
+            records:
+              - {Account: alice@example.com, IPAddress: 203.0.113.10, Failures: 7}
+              - {Account: bob@example.com, IPAddress: 203.0.113.11, Failures: 5}
+            row_count: 2
+          status: success
+          message: ''
+          operation: execute_query
+
+      - name: Has Rows
+        type: decision
+        conditions:
+          - display: Hunt returned rows
+            when: "{{ vars.steps.Run_Hunt.data.row_count | default(0) > 0 }}"
+            next: Save Query
+        default: Mark No Rows
+
+      - name: Save Query
+        type: connector
+        next: Mark Saved
+        connector: azure-log-analytics-v2
+        operation: create_saved_searches
+        config: ''
+        params:
+          savedSearchId: "{{ vars.saved_search_id }}"
+          category: "{{ vars.category }}"
+          displayName: "{{ vars.display_name }}"
+          query: "{{ vars.query }}"
+        mock_result:
+          data:
+            id: /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.OperationalInsights/workspaces/contoso-workspace/savedSearches/AzureLogAnalyticsV2FailedSignIns
+            name: AzureLogAnalyticsV2FailedSignIns
+            etag: W/"datetime'2000-01-01T00%3A00%3A00.0000000Z'"
+            type: Microsoft.OperationalInsights/savedSearches
+            properties:
+              category: Sign-in hunts
+              displayName: Failed sign-ins (v2 hunt)
+              query: SeedAuth_CL | where ResultCode != 0 | summarize Failures = count() by Account, IPAddress | order by Failures desc
+              version: 2
+          status: success
+          message: ''
+          operation: create_saved_searches
+
+      - name: Mark Saved
+        type: set_variable
+        next: End Hunt
+        vars:
+          outcome: saved
+          row_count: "{{ vars.steps.Run_Hunt.data.row_count }}"
+          saved_search_id: "{{ vars.saved_search_id }}"
+
+      - name: Mark No Rows
+        type: set_variable
+        next: End Hunt
+        vars:
+          outcome: no_rows
+          row_count: 0
+          saved_search_id: ""
+
+      - name: End Hunt
+        type: end

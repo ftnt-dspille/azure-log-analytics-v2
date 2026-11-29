@@ -1,0 +1,7 @@
+{
+  "status": "401",
+  "op": "execute_query",
+  "source": "live",
+  "error": "Could not get an access token: HTTP 401: AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app '00000000-0000-0000-0000-000000000000'.",
+  "path": "live Log Analytics or Resource Manager refusal"
+}

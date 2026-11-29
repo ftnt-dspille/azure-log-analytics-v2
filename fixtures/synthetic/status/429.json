@@ -1,0 +1,7 @@
+{
+  "status": "429",
+  "op": "execute_query",
+  "source": "synthetic",
+  "error": "Request POST /v1/workspaces/<workspace-id>/query returned HTTP 429 TooManyRequests: Rate limit exceeded. Synthetic: throttling cannot be provoked on demand in a lab workspace.",
+  "path": "synthetic: see fixtures/registry.py"
+}

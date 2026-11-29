@@ -1,0 +1,35 @@
+{
+  "tables": [
+    {
+      "name": "PrimaryResult",
+      "columns": [
+        {
+          "name": "Probe",
+          "type": "string"
+        },
+        {
+          "name": "Count",
+          "type": "long"
+        }
+      ],
+      "rows": [
+        [
+          "azure-log-analytics-v2",
+          2
+        ]
+      ]
+    }
+  ],
+  "primary_table": "PrimaryResult",
+  "columns": [
+    "Probe",
+    "Count"
+  ],
+  "records": [
+    {
+      "Probe": "azure-log-analytics-v2",
+      "Count": 2
+    }
+  ],
+  "row_count": 1
+}

@@ -1,0 +1,519 @@
+{
+  "description": "Azure Log Analytics: run KQL queries against a workspace, manage saved searches through Azure Resource Manager, and call any Azure Resource Manager or Log Analytics endpoint with the connector's own Entra ID credentials. Authentication is an Entra ID app registration (client credentials).",
+  "category": "Analytics and SIEM",
+  "name": "azure-log-analytics-v2",
+  "label": "Azure Log Analytics",
+  "version": "3.0.0",
+  "publisher": "Fortinet",
+  "cs_approved": true,
+  "cs_compatible": true,
+  "icon_small_name": "small.png",
+  "icon_large_name": "large.png",
+  "help_online": "https://docs.fortinet.com/document/fortisoar/2.0.1/azure-log-analytics/979/azure-log-analytics-v2-0-1",
+  "configuration": {
+    "fields": [
+      {
+        "title": "Tenant ID",
+        "tooltip": "ID of the Microsoft Entra ID tenant that holds the app registration.",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "tenant_id",
+        "description": "ID of the Microsoft Entra ID tenant that holds the app registration."
+      },
+      {
+        "title": "Client ID",
+        "tooltip": "Application (client) ID of the Entra ID app registration used to request access tokens.",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "client_id",
+        "description": "Application (client) ID of the Entra ID app registration used to request access tokens."
+      },
+      {
+        "title": "Client Secret",
+        "tooltip": "Client secret value of the Entra ID app registration.",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "password",
+        "name": "client_secret",
+        "description": "Client secret value of the Entra ID app registration."
+      },
+      {
+        "title": "Subscription ID",
+        "tooltip": "Subscription that holds the Log Analytics workspace. Needed for saved searches.",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "subscription_id",
+        "description": "Subscription that holds the Log Analytics workspace. Needed for saved searches."
+      },
+      {
+        "title": "Resource Group Name",
+        "tooltip": "Resource group that holds the Log Analytics workspace. Needed for saved searches.",
+        "required": true,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "resource_group_name",
+        "description": "Resource group that holds the Log Analytics workspace. Needed for saved searches."
+      },
+      {
+        "title": "Default Workspace ID",
+        "tooltip": "Optional workspace (customer) ID used by Execute Query when the action does not set one.",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "workspace_id",
+        "description": "Optional workspace (customer) ID used by Execute Query when the action does not set one."
+      },
+      {
+        "title": "Default Workspace Name",
+        "tooltip": "Optional workspace name used by the saved-search actions when the action does not set one.",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "workspace_name",
+        "description": "Optional workspace name used by the saved-search actions when the action does not set one."
+      },
+      {
+        "title": "Verify SSL",
+        "tooltip": "Verify the TLS certificates of Microsoft Entra ID and Azure endpoints. On by default.",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "type": "checkbox",
+        "name": "verify_ssl",
+        "value": true,
+        "description": "Verify the TLS certificates of Microsoft Entra ID and Azure endpoints. On by default."
+      },
+      {
+        "title": "Authority Host",
+        "tooltip": "Optional. Leave empty for the public cloud (login.microsoftonline.com). Set it for a sovereign cloud or a test double.",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "authority_host",
+        "description": "Optional. Leave empty for the public cloud (login.microsoftonline.com). Set it for a sovereign cloud or a test double."
+      },
+      {
+        "title": "Management Host",
+        "tooltip": "Optional. Leave empty for https://management.azure.com.",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "management_host",
+        "description": "Optional. Leave empty for https://management.azure.com."
+      },
+      {
+        "title": "Log Analytics Host",
+        "tooltip": "Optional. Leave empty for https://api.loganalytics.io.",
+        "required": false,
+        "editable": true,
+        "visible": true,
+        "type": "text",
+        "name": "loganalytics_host",
+        "description": "Optional. Leave empty for https://api.loganalytics.io."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "title": "Execute Query",
+      "operation": "execute_query",
+      "description": "Runs a KQL query against a Log Analytics workspace and returns every result table, the primary table's records and the row count.",
+      "category": "investigation",
+      "annotation": "execute_query",
+      "parameters": [
+        {
+          "title": "Workspace ID",
+          "description": "Workspace (customer) ID to query. Leave empty to use the configuration's default workspace ID.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "workspace_id",
+          "tooltip": "Workspace (customer) ID to query."
+        },
+        {
+          "title": "Query",
+          "description": "KQL query to run, for example: SeedAuth_CL | where ResultCode != 0 | take 10",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "query",
+          "placeholder": "Usage | take 10",
+          "tooltip": "KQL query to run."
+        },
+        {
+          "title": "TimeSpan",
+          "description": "Optional ISO 8601 duration applied in addition to any time filter in the query, for example PT12H.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "timespan",
+          "placeholder": "PT12H",
+          "tooltip": "Optional ISO 8601 duration applied in addition to the query."
+        },
+        {
+          "title": "Additional Workspaces",
+          "description": "Optional comma-separated workspace names or IDs to include in a cross-workspace query.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "workspace_name",
+          "tooltip": "Optional comma-separated workspaces for a cross-workspace query."
+        }
+      ],
+      "output_schema": {
+        "tables": [],
+        "primary_table": "",
+        "columns": [],
+        "records": [],
+        "row_count": 0
+      },
+      "enabled": true
+    },
+    {
+      "title": "List Saved Searches",
+      "operation": "list_saved_searches",
+      "description": "Lists the saved searches of a Log Analytics workspace through Azure Resource Manager.",
+      "category": "investigation",
+      "annotation": "list_saved_searches",
+      "parameters": [
+        {
+          "title": "Workspace Name",
+          "description": "Workspace name. Leave empty to use the configuration's default workspace name.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "workspace_name",
+          "tooltip": "Workspace name."
+        }
+      ],
+      "output_schema": {
+        "value": [],
+        "count": 0
+      },
+      "enabled": true
+    },
+    {
+      "title": "Get Saved Search",
+      "operation": "get_saved_searches",
+      "description": "Retrieves one saved search of a Log Analytics workspace by its ID.",
+      "category": "investigation",
+      "annotation": "get_saved_searches",
+      "parameters": [
+        {
+          "title": "Saved Search ID",
+          "description": "ID of the saved search to retrieve.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "savedSearchId",
+          "tooltip": "ID of the saved search."
+        },
+        {
+          "title": "Workspace Name",
+          "description": "Workspace name. Leave empty to use the configuration's default workspace name.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "workspace_name",
+          "tooltip": "Workspace name."
+        }
+      ],
+      "output_schema": {
+        "id": "",
+        "name": "",
+        "etag": "",
+        "type": "",
+        "properties": {}
+      },
+      "enabled": true
+    },
+    {
+      "title": "Create Saved Search",
+      "operation": "create_saved_searches",
+      "description": "Creates (or overwrites) a saved search in a Log Analytics workspace through Azure Resource Manager.",
+      "category": "investigation",
+      "annotation": "create_saved_searches",
+      "parameters": [
+        {
+          "title": "Saved Search ID",
+          "description": "ID to give the new saved search. An existing saved search with the same ID is replaced.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "savedSearchId",
+          "tooltip": "ID for the saved search."
+        },
+        {
+          "title": "Workspace Name",
+          "description": "Workspace name. Leave empty to use the configuration's default workspace name.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "workspace_name",
+          "tooltip": "Workspace name."
+        },
+        {
+          "title": "Category",
+          "description": "Category of the saved search. Categories help users find it in the Log Analytics portal.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "category",
+          "tooltip": "Category of the saved search."
+        },
+        {
+          "title": "Display Name",
+          "description": "Display name of the saved search.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "displayName",
+          "tooltip": "Display name of the saved search."
+        },
+        {
+          "title": "Query",
+          "description": "KQL query of the saved search.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "query",
+          "placeholder": "Heartbeat | summarize Count() by Computer | take 5",
+          "tooltip": "KQL query of the saved search."
+        },
+        {
+          "title": "ETag",
+          "description": "Optional ETag. When set, the write is refused if the saved search has changed since it was read.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "etag",
+          "tooltip": "Optional ETag for optimistic concurrency."
+        },
+        {
+          "title": "Additional Fields",
+          "description": "Optional JSON object of extra saved-search properties, for example {\"functionAlias\": \"FailedSignIns\"}.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "json",
+          "name": "additional_fields",
+          "tooltip": "Optional JSON object of extra saved-search properties."
+        }
+      ],
+      "output_schema": {
+        "id": "",
+        "name": "",
+        "etag": "",
+        "type": "",
+        "properties": {}
+      },
+      "enabled": true
+    },
+    {
+      "title": "Update Saved Search",
+      "operation": "update_saved_searches",
+      "description": "Updates an existing saved search of a Log Analytics workspace. The write overwrites the saved search whatever its ETag.",
+      "category": "investigation",
+      "annotation": "update_saved_searches",
+      "parameters": [
+        {
+          "title": "Saved Search ID",
+          "description": "ID of the saved search to update.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "savedSearchId",
+          "tooltip": "ID of the saved search."
+        },
+        {
+          "title": "Workspace Name",
+          "description": "Workspace name. Leave empty to use the configuration's default workspace name.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "workspace_name",
+          "tooltip": "Workspace name."
+        },
+        {
+          "title": "Category",
+          "description": "Category of the saved search.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "category",
+          "tooltip": "Category of the saved search."
+        },
+        {
+          "title": "Display Name",
+          "description": "Display name of the saved search.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "displayName",
+          "tooltip": "Display name of the saved search."
+        },
+        {
+          "title": "Query",
+          "description": "KQL query of the saved search.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "query",
+          "tooltip": "KQL query of the saved search."
+        },
+        {
+          "title": "Additional Fields",
+          "description": "Optional JSON object of extra saved-search properties.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "json",
+          "name": "additional_fields",
+          "tooltip": "Optional JSON object of extra saved-search properties."
+        }
+      ],
+      "output_schema": {
+        "id": "",
+        "name": "",
+        "etag": "",
+        "type": "",
+        "properties": {}
+      },
+      "enabled": true
+    },
+    {
+      "title": "Delete Saved Search",
+      "operation": "delete_saved_search",
+      "description": "Deletes one saved search of a Log Analytics workspace.",
+      "category": "investigation",
+      "annotation": "delete_saved_search",
+      "parameters": [
+        {
+          "title": "Saved Search ID",
+          "description": "ID of the saved search to delete.",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "savedSearchId",
+          "tooltip": "ID of the saved search."
+        },
+        {
+          "title": "Workspace Name",
+          "description": "Workspace name. Leave empty to use the configuration's default workspace name.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "workspace_name",
+          "tooltip": "Workspace name."
+        }
+      ],
+      "output_schema": {
+        "result": "",
+        "savedSearchId": ""
+      },
+      "enabled": true
+    },
+    {
+      "title": "Execute API Request",
+      "operation": "execute_api_request",
+      "description": "Calls any endpoint of Azure Resource Manager (management) or the Log Analytics data plane with the connector's own Entra ID credentials. Pass a path, not a full URL, so the token only reaches the configured host.",
+      "category": "investigation",
+      "annotation": "execute_api_request",
+      "parameters": [
+        {
+          "title": "Service",
+          "description": "management for management.azure.com, loganalytics for api.loganalytics.io.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "service",
+          "options": ["management", "loganalytics"],
+          "value": "management",
+          "tooltip": "Which Azure service the request goes to."
+        },
+        {
+          "title": "Method",
+          "description": "HTTP method.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "select",
+          "name": "method",
+          "options": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+          "value": "GET",
+          "tooltip": "HTTP method."
+        },
+        {
+          "title": "Endpoint",
+          "description": "Path on the chosen service, for example /subscriptions/<subscription-id>/resourcegroups/<resource-group>/providers/Microsoft.OperationalInsights/workspaces?api-version=2020-08-01 (query parameters may be given here or in Query Parameters).",
+          "required": true,
+          "editable": true,
+          "visible": true,
+          "type": "text",
+          "name": "endpoint",
+          "tooltip": "Path on the chosen service."
+        },
+        {
+          "title": "Query Parameters",
+          "description": "Optional JSON object of query parameters. The api-version defaults to the one the service needs.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "json",
+          "name": "query_params",
+          "tooltip": "Optional JSON object of query parameters."
+        },
+        {
+          "title": "Request Body",
+          "description": "Optional JSON object sent as the request body.",
+          "required": false,
+          "editable": true,
+          "visible": true,
+          "type": "json",
+          "name": "request_body",
+          "tooltip": "Optional JSON object sent as the request body."
+        }
+      ],
+      "output_schema": {
+        "service": "",
+        "method": "",
+        "endpoint": "",
+        "response": {}
+      },
+      "enabled": true
+    }
+  ]
+}

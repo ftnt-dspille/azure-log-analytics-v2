@@ -1,0 +1,6 @@
+{
+  "op": "execute_query",
+  "source": "live",
+  "error": "Request POST /v1/workspaces/00000000-0000-0000-0000-000000000000/query returned HTTP 400 BadArgumentError: The request had some invalid properties",
+  "path": "invalid input on the live workspace"
+}

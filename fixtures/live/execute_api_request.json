@@ -1,0 +1,35 @@
+{
+  "service": "management",
+  "method": "GET",
+  "endpoint": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.OperationalInsights/workspaces/contoso-workspace",
+  "response": {
+    "properties": {
+      "customerId": "00000000-0000-0000-0000-000000000000",
+      "provisioningState": "Succeeded",
+      "sku": {
+        "name": "PerGB2018",
+        "lastSkuUpdate": "2000-01-01T00:00:00.2846867Z"
+      },
+      "retentionInDays": 30,
+      "features": {
+        "legacy": 0,
+        "searchVersion": 1,
+        "enableLogAccessUsingOnlyResourcePermissions": true
+      },
+      "workspaceCapping": {
+        "dailyQuotaGb": -1.0,
+        "quotaNextResetTime": "2000-01-01T00:00:00Z",
+        "dataIngestionStatus": "RespectQuota"
+      },
+      "publicNetworkAccessForIngestion": "Enabled",
+      "publicNetworkAccessForQuery": "Enabled",
+      "createdDate": "2000-01-01T00:00:00.2846867Z",
+      "modifiedDate": "2000-01-01T00:00:00.4864072Z"
+    },
+    "location": "eastus",
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.OperationalInsights/workspaces/contoso-workspace",
+    "name": "contoso-workspace",
+    "type": "Microsoft.OperationalInsights/workspaces",
+    "etag": "\"00000000-0000-0000-0000-000000000000\""
+  }
+}

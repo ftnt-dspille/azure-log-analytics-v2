@@ -1,0 +1,6 @@
+{
+  "op": "delete_saved_search",
+  "source": "live",
+  "error": "Request DELETE /subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.OperationalInsights/workspaces/no-such-workspace/savedSearches/AzureLogAnalyticsV2Probe returned HTTP 403 AuthorizationFailed: The client '00000000-0000-0000-0000-000000000000' with object id '00000000-0000-0000-0000-000000000000' does not have authorization to perform action 'Microsoft.OperationalInsights/workspaces/savedSearches/delete' over scope '/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.OperationalInsights/workspaces/no-such-workspace/savedSearches/AzureLogAnalyticsV2Probe' or the scope is invalid. If access was recently granted, please refresh your credentials.",
+  "path": "invalid input on the live workspace"
+}
