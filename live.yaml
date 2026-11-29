@@ -1,0 +1,95 @@
+# Live test for azure-log-analytics-v2, run by `python -m pyfsr.connector_live`
+# (wrapped by `make live INSTANCE=<alias>`). The workspace and the configuration come from scratch/seed.json
+# (make seed); no subscription, resource-group or workspace name is in this file. The seed rows in
+# SeedAuth_CL are written by the Microsoft Sentinel connector's seed (see its README).
+#
+# The probe saved search is created, read, updated and deleted in this order on every run (a PUT over an
+# existing name is an update, so a re-run starts clean). The failed sign-in hunt branches save or skip a
+# saved search named by the branch input.
+connector: azure-log-analytics-v2
+config: "${seed:la_config}"
+playbooks:
+  source: playbooks/playbooks.yaml
+  fsrpb_db: .cache/fsr_reference.db
+ops:
+  - op: execute_query
+    params: {query: 'print Probe = "azure-log-analytics-v2", Count = 2 | project Probe, Count'}
+  - op: create_saved_searches
+    params: {savedSearchId: AzureLogAnalyticsV2Probe, category: "Connector probe", displayName: "Connector probe", query: "print Probe = 1"}
+  - op: get_saved_searches
+    params: {savedSearchId: AzureLogAnalyticsV2Probe}
+  - op: list_saved_searches
+    params: {}
+  - op: update_saved_searches
+    params: {savedSearchId: AzureLogAnalyticsV2Probe, category: "Connector probe", displayName: "Connector probe (updated)", query: "print Probe = 2"}
+  - op: execute_api_request
+    params: {service: management, method: GET, endpoint: "${seed:la_workspace_path}"}
+  - op: delete_saved_search
+    params: {savedSearchId: AzureLogAnalyticsV2Probe}
+  - op: execute_query
+    id: execute_query_bad_kql
+    params: {query: "BadSyntax !! not kql"}
+    expect: error
+    expect_error: "BadArgumentError"
+    note: "400 for a query that does not parse"
+  - op: list_saved_searches
+    id: list_saved_searches_missing_workspace
+    params: {workspace_name: no-such-workspace}
+    expect: error
+    expect_error: "AuthorizationFailed"
+    note: "403: a workspace name the configuration's resource group does not hold"
+  - op: get_saved_searches
+    id: get_saved_searches_missing
+    params: {savedSearchId: NoSuchSearch}
+    expect: error
+    expect_error: "404"
+    note: "404 for a saved search that does not exist"
+  - op: create_saved_searches
+    id: create_saved_searches_missing_workspace
+    params: {savedSearchId: AzureLogAnalyticsV2Probe, workspace_name: no-such-workspace, category: "Connector probe", displayName: "Connector probe", query: "print Probe = 1"}
+    expect: error
+    expect_error: "AuthorizationFailed"
+  - op: update_saved_searches
+    id: update_saved_searches_missing_workspace
+    params: {savedSearchId: AzureLogAnalyticsV2Probe, workspace_name: no-such-workspace, category: "Connector probe", displayName: "Connector probe", query: "print Probe = 1"}
+    expect: error
+    expect_error: "AuthorizationFailed"
+  - op: delete_saved_search
+    id: delete_saved_search_missing_workspace
+    params: {savedSearchId: AzureLogAnalyticsV2Probe, workspace_name: no-such-workspace}
+    expect: error
+    expect_error: "AuthorizationFailed"
+    note: "ARM answers a DELETE of a missing saved search with success, so the refusal uses a missing workspace"
+  - op: execute_api_request
+    id: execute_api_request_no_such_path
+    params: {service: management, method: GET, endpoint: "${seed:la_workspace_path}/nosuchpath"}
+    expect: error
+    expect_error: "404"
+branches:
+  - name: hunt_saved
+    playbook: "Failed Sign-in Hunt"
+    collection: "Sample - Azure Log Analytics v2 - 3.0.0"
+    env:
+      query: "SeedAuth_CL | where ResultCode != '0' and IPAddress == '203.0.113.50' | project TimeGenerated, Account, IPAddress, ResultCode | take 5"
+      saved_search_id: AzureLogAnalyticsV2FailedSignIns
+      category: "Sign-in hunts"
+      display_name: "Failed sign-ins (live test)"
+    expect_step: "Mark Saved"
+    expect_outcome: saved
+  - name: hunt_no_rows
+    playbook: "Failed Sign-in Hunt"
+    collection: "Sample - Azure Log Analytics v2 - 3.0.0"
+    env:
+      query: "SeedAuth_CL | where 1 == 0"
+      saved_search_id: AzureLogAnalyticsV2NoRows
+      category: "Sign-in hunts"
+      display_name: "No rows (live test)"
+    expect_step: "Mark No Rows"
+    expect_outcome: no_rows
+not_live_testable:
+  - item: "401 under a configuration with a wrong client secret"
+    reason: "needs a second configuration on the box, and this connector runs with one configuration only (INTEGRATION-13 otherwise); tools/capture_log_analytics.py captures the 401 with its own configuration"
+  - item: "403 for a subscription the app cannot read (unknown subscription)"
+    reason: "needs a second configuration with another subscription; tools/capture_log_analytics.py covers it"
+  - item: "HTTP 429 from Azure"
+    reason: "throttling cannot be provoked on demand; the 429 mock is synthetic"

@@ -1,0 +1,144 @@
+{
+  "connector": "azure-log-analytics-v2",
+  "version": "3.0.0",
+  "ops_total": 14,
+  "ops": [
+    {
+      "op": "execute_query",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:1"
+    },
+    {
+      "op": "create_saved_searches",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:2"
+    },
+    {
+      "op": "get_saved_searches",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:3"
+    },
+    {
+      "op": "list_saved_searches",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:4"
+    },
+    {
+      "op": "update_saved_searches",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:5"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:6"
+    },
+    {
+      "op": "delete_saved_search",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": null,
+      "ref": "op:7"
+    },
+    {
+      "op": "execute_query",
+      "version": "3.0.0",
+      "status": "expected-error",
+      "note": "400 for a query that does not parse",
+      "ref": "op:8",
+      "id": "execute_query_bad_kql"
+    },
+    {
+      "op": "list_saved_searches",
+      "version": "3.0.0",
+      "status": "expected-error",
+      "note": "403: a workspace name the configuration's resource group does not hold",
+      "ref": "op:9",
+      "id": "list_saved_searches_missing_workspace"
+    },
+    {
+      "op": "get_saved_searches",
+      "version": "3.0.0",
+      "status": "expected-error",
+      "note": "404 for a saved search that does not exist",
+      "ref": "op:10",
+      "id": "get_saved_searches_missing"
+    },
+    {
+      "op": "create_saved_searches",
+      "version": "3.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:11",
+      "id": "create_saved_searches_missing_workspace"
+    },
+    {
+      "op": "update_saved_searches",
+      "version": "3.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:12",
+      "id": "update_saved_searches_missing_workspace"
+    },
+    {
+      "op": "delete_saved_search",
+      "version": "3.0.0",
+      "status": "expected-error",
+      "note": "ARM answers a DELETE of a missing saved search with success, so the refusal uses a missing workspace",
+      "ref": "op:13",
+      "id": "delete_saved_search_missing_workspace"
+    },
+    {
+      "op": "execute_api_request",
+      "version": "3.0.0",
+      "status": "expected-error",
+      "note": null,
+      "ref": "op:14",
+      "id": "execute_api_request_no_such_path"
+    }
+  ],
+  "branches": [
+    {
+      "branch": "hunt_saved",
+      "version": "3.0.0",
+      "status": "finished",
+      "expected_outcome": "saved",
+      "result": "live",
+      "ref": "run:1"
+    },
+    {
+      "branch": "hunt_no_rows",
+      "version": "3.0.0",
+      "status": "finished",
+      "expected_outcome": "no_rows",
+      "result": "live",
+      "ref": "run:2"
+    }
+  ],
+  "not_live_testable": [
+    {
+      "item": "401 under a configuration with a wrong client secret",
+      "reason": "needs a second configuration on the box, and this connector runs with one configuration only (INTEGRATION-13 otherwise); tools/capture_log_analytics.py captures the 401 with its own configuration"
+    },
+    {
+      "item": "403 for a subscription the app cannot read (unknown subscription)",
+      "reason": "needs a second configuration with another subscription; tools/capture_log_analytics.py covers it"
+    },
+    {
+      "item": "HTTP 429 from Azure",
+      "reason": "throttling cannot be provoked on demand; the 429 mock is synthetic"
+    }
+  ]
+}

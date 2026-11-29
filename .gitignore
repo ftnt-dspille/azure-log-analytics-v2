@@ -7,3 +7,7 @@ tests/.env
 adx-captures/
 la-captures/
 .venv/
+scratch/
+.cache/
+.venv/
+.coverage

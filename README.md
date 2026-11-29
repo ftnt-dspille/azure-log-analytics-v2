@@ -96,6 +96,19 @@ The coverage gate fails when an operation lacks its models, a mock that validate
 offline test; when a status class is missing; when a tracked file carries a lab address, a capture date, or
 an en or em dash.
 
+### Make targets
+
+- `make test`: offline suite with the coverage gate (`COV_MIN`, default 80). No workspace.
+- `make seed`: checks that `SeedAuth_CL` holds the seed rows (written by the Sentinel connector's `make seed`) and
+  writes `scratch/seed.json` (the workspace ARM path and the configuration name). Needs `LA_SUBSCRIPTION_ID`,
+  `LA_RESOURCE_GROUP`, `LA_WORKSPACE_NAME`, `LA_CONFIG_NAME` and a signed-in `az`.
+- `make warm INSTANCE=<alias>`: writes `.cache/fsr_reference.db`, the box's catalog copy that `fsrpb` needs to
+  compile the playbooks. Run it once per box.
+- `make live INSTANCE=<alias>`: installs the staged connector if the box does not serve it yet, compiles
+  `playbooks/playbooks.yaml`, deploys the collection, and runs every operation and branch in `live.yaml`.
+  Writes `docs/live-record.json`. Add `LIVE_ENV=<envrun file>` to load the seed inputs, and
+  `PYFSR="-e /path/to/pyfsr"` for a local pyfsr build with the live harness; the box alias is the pyfsr registry name.
+
 ## Packaging
 
 `scripts/package.sh` builds `dist/azure-log-analytics-v2-<version>.tgz` (single top-level
