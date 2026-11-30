@@ -30,41 +30,48 @@ ops:
     id: execute_query_bad_kql
     params: {query: "BadSyntax !! not kql"}
     expect: error
-    expect_error: "BadArgumentError"
-    note: "400 for a query that does not parse"
+    expect_error: {status: 400, code: BadArgumentError, contains: "returned HTTP 400"}
+    note: "400 for a query that does not parse (FortiSOAR reports the wrapper as HTTP 400)"
   - op: list_saved_searches
     id: list_saved_searches_missing_workspace
     params: {workspace_name: no-such-workspace}
     expect: error
-    expect_error: "AuthorizationFailed"
+    expect_error: {status: 400, code: AuthorizationFailed, contains: "returned HTTP 403"}
     note: "403: a workspace name the configuration's resource group does not hold"
   - op: get_saved_searches
     id: get_saved_searches_missing
     params: {savedSearchId: NoSuchSearch}
     expect: error
-    expect_error: "404"
+    expect_error: {status: 400, contains: "returned HTTP 404"}
     note: "404 for a saved search that does not exist"
   - op: create_saved_searches
     id: create_saved_searches_missing_workspace
     params: {savedSearchId: AzureLogAnalyticsV2Probe, workspace_name: no-such-workspace, category: "Connector probe", displayName: "Connector probe", query: "print Probe = 1"}
     expect: error
-    expect_error: "AuthorizationFailed"
+    expect_error: {status: 400, code: AuthorizationFailed, contains: "returned HTTP 403"}
   - op: update_saved_searches
     id: update_saved_searches_missing_workspace
     params: {savedSearchId: AzureLogAnalyticsV2Probe, workspace_name: no-such-workspace, category: "Connector probe", displayName: "Connector probe", query: "print Probe = 1"}
     expect: error
-    expect_error: "AuthorizationFailed"
+    expect_error: {status: 400, code: AuthorizationFailed, contains: "returned HTTP 403"}
   - op: delete_saved_search
     id: delete_saved_search_missing_workspace
     params: {savedSearchId: AzureLogAnalyticsV2Probe, workspace_name: no-such-workspace}
     expect: error
-    expect_error: "AuthorizationFailed"
+    expect_error: {status: 400, code: AuthorizationFailed, contains: "returned HTTP 403"}
     note: "ARM answers a DELETE of a missing saved search with success, so the refusal uses a missing workspace"
   - op: execute_api_request
     id: execute_api_request_no_such_path
     params: {service: management, method: GET, endpoint: "${seed:la_workspace_path}/nosuchpath"}
     expect: error
-    expect_error: "404"
+    expect_error: {status: 400, contains: "returned HTTP 404"}
+  - op: list_saved_searches
+    id: list_saved_searches_bad_secret
+    config: "Azure Log Analytics v2 Bad Secret (lab)"
+    expect: error
+    expect_error: {status: 400, code: AADSTS7000215, contains: "HTTP 401"}
+    transport_retries: 0
+    note: "wrong client secret: Entra refuses it (AADSTS7000215); FortiSOAR reports the wrapper as HTTP 400"
 branches:
   - name: hunt_saved
     playbook: "Failed Sign-in Hunt"
@@ -75,6 +82,7 @@ branches:
       category: "Sign-in hunts"
       display_name: "Failed sign-ins (live test)"
     expect_step: "Mark Saved"
+    expect_not_steps: ["Mark No Rows"]
     expect_outcome: saved
   - name: hunt_no_rows
     playbook: "Failed Sign-in Hunt"
@@ -85,11 +93,16 @@ branches:
       category: "Sign-in hunts"
       display_name: "No rows (live test)"
     expect_step: "Mark No Rows"
+    expect_not_steps: ["Mark Saved"]
     expect_outcome: no_rows
+teardown:
+  - op: delete_saved_search
+    id: teardown_delete_saved_search
+    params: {savedSearchId: AzureLogAnalyticsV2Probe}
+    transport_retries: 0
+    note: "always runs: ARM answers success for a saved search already deleted, so this is idempotent"
 not_live_testable:
-  - item: "401 under a configuration with a wrong client secret"
-    reason: "needs a second configuration on the box, and this connector runs with one configuration only (INTEGRATION-13 otherwise); tools/capture_log_analytics.py captures the 401 with its own configuration"
   - item: "403 for a subscription the app cannot read (unknown subscription)"
-    reason: "needs a second configuration with another subscription; tools/capture_log_analytics.py covers it"
+    reason: "needs a second subscription the app cannot read, which the lab does not have; the missing-workspace AuthorizationFailed refusal is the live 403 path"
   - item: "HTTP 429 from Azure"
     reason: "throttling cannot be provoked on demand; the 429 mock is synthetic"

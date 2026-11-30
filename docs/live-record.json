@@ -1,7 +1,7 @@
 {
   "connector": "azure-log-analytics-v2",
   "version": "3.0.0",
-  "ops_total": 14,
+  "ops_total": 16,
   "ops": [
     {
       "op": "execute_query",
@@ -56,9 +56,11 @@
       "op": "execute_query",
       "version": "3.0.0",
       "status": "expected-error",
-      "note": "400 for a query that does not parse",
+      "note": "400 for a query that does not parse (FortiSOAR reports the wrapper as HTTP 400)",
       "ref": "op:8",
-      "id": "execute_query_bad_kql"
+      "id": "execute_query_bad_kql",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Request POST /v1/workspaces/<uuid>/query returned HTTP 400 BadArgumentError: The request had some invalid properties Connector :: azure-log-analytics-v2V3.0.0"
     },
     {
       "op": "list_saved_searches",
@@ -66,7 +68,9 @@
       "status": "expected-error",
       "note": "403: a workspace name the configuration's resource group does not hold",
       "ref": "op:9",
-      "id": "list_saved_searches_missing_workspace"
+      "id": "list_saved_searches_missing_workspace",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Request GET /subscriptions/<uuid>/<token>/<host>/<token> returned HTTP 403 AuthorizationFailed: The client '<uuid>' with object id '<uuid>' does not have authorization to perform action '<ho..."
     },
     {
       "op": "get_saved_searches",
@@ -74,7 +78,9 @@
       "status": "expected-error",
       "note": "404 for a saved search that does not exist",
       "ref": "op:10",
-      "id": "get_saved_searches_missing"
+      "id": "get_saved_searches_missing",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Request GET /subscriptions/<uuid>/<token>/<host>/<token> returned HTTP 404 Connector :: azure-log-analytics-v2V3.0.0"
     },
     {
       "op": "create_saved_searches",
@@ -82,7 +88,9 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:11",
-      "id": "create_saved_searches_missing_workspace"
+      "id": "create_saved_searches_missing_workspace",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Request PUT /subscriptions/<uuid>/<token>/<host>/<token> returned HTTP 403 AuthorizationFailed: The client '<uuid>' with object id '<uuid>' does not have authorization to perform action '<ho..."
     },
     {
       "op": "update_saved_searches",
@@ -90,7 +98,9 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:12",
-      "id": "update_saved_searches_missing_workspace"
+      "id": "update_saved_searches_missing_workspace",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Request PUT /subscriptions/<uuid>/<token>/<host>/<token> returned HTTP 403 AuthorizationFailed: The client '<uuid>' with object id '<uuid>' does not have authorization to perform action '<ho..."
     },
     {
       "op": "delete_saved_search",
@@ -98,7 +108,9 @@
       "status": "expected-error",
       "note": "ARM answers a DELETE of a missing saved search with success, so the refusal uses a missing workspace",
       "ref": "op:13",
-      "id": "delete_saved_search_missing_workspace"
+      "id": "delete_saved_search_missing_workspace",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Request DELETE /subscriptions/<uuid>/<token>/<host>/<token> returned HTTP 403 AuthorizationFailed: The client '<uuid>' with object id '<uuid>' does not have authorization to perform action '..."
     },
     {
       "op": "execute_api_request",
@@ -106,7 +118,27 @@
       "status": "expected-error",
       "note": null,
       "ref": "op:14",
-      "id": "execute_api_request_no_such_path"
+      "id": "execute_api_request_no_such_path",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Request GET /subscriptions/<uuid>/<token>/<host>/<token> returned HTTP 404 Connector :: azure-log-analytics-v2V3.0.0"
+    },
+    {
+      "op": "list_saved_searches",
+      "version": "3.0.0",
+      "status": "expected-error",
+      "note": "wrong client secret: Entra refuses it (AADSTS7000215); FortiSOAR reports the wrapper as HTTP 400",
+      "ref": "op:15",
+      "id": "list_saved_searches_bad_secret",
+      "error_match": "typed",
+      "error": "HTTP 400 APIError: Could not get an access token: HTTP 401: AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for..."
+    },
+    {
+      "op": "delete_saved_search",
+      "version": "3.0.0",
+      "status": "ok",
+      "note": "always runs: ARM answers success for a saved search already deleted, so this is idempotent",
+      "ref": "op:16",
+      "id": "teardown_delete_saved_search"
     }
   ],
   "branches": [
@@ -129,12 +161,8 @@
   ],
   "not_live_testable": [
     {
-      "item": "401 under a configuration with a wrong client secret",
-      "reason": "needs a second configuration on the box, and this connector runs with one configuration only (INTEGRATION-13 otherwise); tools/capture_log_analytics.py captures the 401 with its own configuration"
-    },
-    {
       "item": "403 for a subscription the app cannot read (unknown subscription)",
-      "reason": "needs a second configuration with another subscription; tools/capture_log_analytics.py covers it"
+      "reason": "needs a second subscription the app cannot read, which the lab does not have; the missing-workspace AuthorizationFailed refusal is the live 403 path"
     },
     {
       "item": "HTTP 429 from Azure",
