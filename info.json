@@ -3,7 +3,7 @@
   "category": "Analytics and SIEM",
   "name": "azure-log-analytics-v2",
   "label": "Azure Log Analytics",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "publisher": "Fortinet",
   "cs_approved": true,
   "cs_compatible": true,

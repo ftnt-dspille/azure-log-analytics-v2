@@ -1,5 +1,11 @@
 # Release notes
 
+## 3.0.1
+
+Sample playbooks now cover every operation: 5 per-operation playbooks were added beside the existing use-case playbooks. Each one takes its operation's parameters as typed inputs, makes one connector call and returns a summary. The sample collection is renamed to "Sample - Azure Log Analytics - 3.0.1".
+
+No connector code changed. Verification: offline tests and compile/validate. The new playbooks have not been run against a live box.
+
 ## 3.0.0
 
 Azure Log Analytics v2: the next major version of the stock `azure-log-analytics` 2.0.1 connector.

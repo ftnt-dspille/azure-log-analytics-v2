@@ -11,7 +11,7 @@
 # Live runs need the connector configured with an Entra ID app registration that can read the workspace
 # (Log Analytics Reader) and write saved searches (Log Analytics Contributor).
 
-collection: Sample - Azure Log Analytics v2 - 3.0.0
+collection: Sample - Azure Log Analytics - 3.0.1
 description: >-
   Use-case playbooks for the "Azure Log Analytics" v2 connector: a KQL hunt that
   saves its query as a saved search when it finds rows. Clone these into your own
@@ -140,4 +140,201 @@ playbooks:
           saved_search_id: ""
 
       - name: End Hunt
+        type: end
+
+  - name: "Azure Log Analytics: List Saved Searches"
+    description: >-
+      Runs the List Saved Searches operation of the Azure Log Analytics connector and returns a readable
+      summary. Inputs: workspace_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [workspace_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Log Analytics: List Saved Searches"
+        inputVariables:
+          - {name: workspace_name, type: string, label: "Workspace Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-log-analytics-v2
+        operation: list_saved_searches
+        params:
+          workspace_name: "{{ vars.input.params.workspace_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "List Saved Searches: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Log Analytics: Get Saved Search"
+    description: >-
+      Runs the Get Saved Search operation of the Azure Log Analytics connector and returns a readable
+      summary. Inputs: savedSearchId, workspace_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [savedSearchId, workspace_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Log Analytics: Get Saved Search"
+        inputVariables:
+          - {name: savedSearchId, type: string, label: "Saved Search ID"}
+          - {name: workspace_name, type: string, label: "Workspace Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-log-analytics-v2
+        operation: get_saved_searches
+        params:
+          savedSearchId: "{{ vars.input.params.savedSearchId }}"
+          workspace_name: "{{ vars.input.params.workspace_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Get Saved Search result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Log Analytics: Update Saved Search"
+    description: >-
+      Runs the Update Saved Search operation of the Azure Log Analytics connector and returns a readable
+      summary. Inputs: savedSearchId, workspace_name, category, displayName, query, additional_fields. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [savedSearchId, workspace_name, category, displayName, query, additional_fields]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Log Analytics: Update Saved Search"
+        inputVariables:
+          - {name: savedSearchId, type: string, label: "Saved Search ID"}
+          - {name: workspace_name, type: string, label: "Workspace Name"}
+          - {name: category, type: string, label: "Category"}
+          - {name: displayName, type: string, label: "Display Name"}
+          - {name: query, type: string, label: "Query"}
+          - {name: additional_fields, type: string, label: "Additional Fields"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-log-analytics-v2
+        operation: update_saved_searches
+        params:
+          savedSearchId: "{{ vars.input.params.savedSearchId }}"
+          workspace_name: "{{ vars.input.params.workspace_name }}"
+          category: "{{ vars.input.params.category }}"
+          displayName: "{{ vars.input.params.displayName }}"
+          query: "{{ vars.input.params.query }}"
+          additional_fields: "{{ vars.input.params.additional_fields }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Update Saved Search result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Log Analytics: Delete Saved Search"
+    description: >-
+      Runs the Delete Saved Search operation of the Azure Log Analytics connector and returns a readable
+      summary. Inputs: savedSearchId, workspace_name. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [savedSearchId, workspace_name]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Log Analytics: Delete Saved Search"
+        inputVariables:
+          - {name: savedSearchId, type: string, label: "Saved Search ID"}
+          - {name: workspace_name, type: string, label: "Workspace Name"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-log-analytics-v2
+        operation: delete_saved_search
+        params:
+          savedSearchId: "{{ vars.input.params.savedSearchId }}"
+          workspace_name: "{{ vars.input.params.workspace_name }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Delete Saved Search result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Azure Log Analytics: Execute API Request"
+    description: >-
+      Runs the Execute API Request operation of the Azure Log Analytics connector and returns a readable
+      summary. Inputs: service, method, endpoint, query_params, request_body. Blank optional inputs are sent as empty
+      values, so fill in only what the operation needs.
+    is_active: true
+    parameters: [service, method, endpoint, query_params, request_body]
+    steps:
+
+      - name: Start
+        type: start
+        module: incidents
+        requires_record: false
+        button_label: "Azure Log Analytics: Execute API Request"
+        inputVariables:
+          - {name: service, type: string, label: "Service"}
+          - {name: method, type: string, label: "Method"}
+          - {name: endpoint, type: string, label: "Endpoint"}
+          - {name: query_params, type: string, label: "Query Parameters"}
+          - {name: request_body, type: string, label: "Request Body"}
+        next: Run Operation
+
+      - name: Run Operation
+        type: connector
+        connector: azure-log-analytics-v2
+        operation: execute_api_request
+        params:
+          service: "{{ vars.input.params.service }}"
+          method: "{{ vars.input.params.method }}"
+          endpoint: "{{ vars.input.params.endpoint }}"
+          query_params: "{{ vars.input.params.query_params }}"
+          request_body: "{{ vars.input.params.request_body }}"
+        next: Summarise
+
+      - name: Summarise
+        type: set_variable
+        vars:
+          summary: "Execute API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+        next: End
+
+      - name: End
         type: end

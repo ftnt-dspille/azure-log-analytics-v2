@@ -9,11 +9,11 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Azure Log Analytics v2 - 3.0.0",
+      "name": "Sample - Azure Log Analytics - 3.0.1",
       "description": "Use-case playbooks for the \"Azure Log Analytics\" v2 connector: a KQL hunt that saves its query as a saved search when it finds rows. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
       "visible": true,
       "image": null,
-      "uuid": "a33a047f-6b09-52d1-9784-eba7e0441bdf",
+      "uuid": "c7290eac-1030-58d6-977c-0f915a0dfe37",
       "recordTags": [
         "azure-log-analytics-v2",
         "Microsoft",
@@ -38,10 +38,10 @@
             "display_name"
           ],
           "synchronous": false,
-          "lastModifyDate": 1795968986,
-          "collection": "/api/3/workflow_collections/a33a047f-6b09-52d1-9784-eba7e0441bdf",
+          "lastModifyDate": 1796687108,
+          "collection": "/api/3/workflow_collections/c7290eac-1030-58d6-977c-0f915a0dfe37",
           "versions": [],
-          "triggerStep": "/api/3/workflow_steps/a5f5ba47-c240-5331-a03b-b612b4dd7a1e",
+          "triggerStep": "/api/3/workflow_steps/d22001db-cd0c-5745-bd4b-c0943189bcc1",
           "steps": [
             {
               "@type": "WorkflowStep",
@@ -52,22 +52,30 @@
                   {
                     "name": "query",
                     "type": "string",
-                    "label": "KQL Query"
+                    "label": "KQL Query",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "saved_search_id",
                     "type": "string",
-                    "label": "Saved Search ID"
+                    "label": "Saved Search ID",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "category",
                     "type": "string",
-                    "label": "Category"
+                    "label": "Category",
+                    "formType": "text",
+                    "dataType": "text"
                   },
                   {
                     "name": "display_name",
                     "type": "string",
-                    "label": "Display Name"
+                    "label": "Display Name",
+                    "formType": "text",
+                    "dataType": "text"
                   }
                 ],
                 "title": "Run Failed Sign-in Hunt",
@@ -110,7 +118,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
               "group": null,
-              "uuid": "a5f5ba47-c240-5331-a03b-b612b4dd7a1e"
+              "uuid": "d22001db-cd0c-5745-bd4b-c0943189bcc1"
             },
             {
               "@type": "WorkflowStep",
@@ -127,7 +135,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "ae12028f-d835-5912-ba9c-d6b2b12762f0"
+              "uuid": "68d6dd3a-790f-511c-9482-dc5a060ba4fd"
             },
             {
               "@type": "WorkflowStep",
@@ -136,12 +144,12 @@
               "arguments": {
                 "connector": "azure-log-analytics-v2",
                 "operation": "execute_query",
-                "config": "f5c4862d-bddd-4dce-91b0-17a289bad712",
+                "config": "",
                 "params": {
                   "query": "{{ vars.query }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"tables\": [\n      {\n        \"name\": \"PrimaryResult\",\n        \"columns\": [\n          {\n            \"name\": \"Account\",\n            \"type\": \"string\"\n          },\n          {\n            \"name\": \"IPAddress\",\n            \"type\": \"string\"\n          },\n          {\n            \"name\": \"Failures\",\n            \"type\": \"long\"\n          }\n        ],\n        \"rows\": [\n          [\n            \"alice@example.com\",\n            \"203.0.113.10\",\n            7\n          ],\n          [\n            \"bob@example.com\",\n            \"203.0.113.11\",\n            5\n          ]\n        ]\n      }\n    ],\n    \"primary_table\": \"PrimaryResult\",\n    \"columns\": [\n      \"Account\",\n      \"IPAddress\",\n      \"Failures\"\n    ],\n    \"records\": [\n      {\n        \"Account\": \"alice@example.com\",\n        \"IPAddress\": \"203.0.113.10\",\n        \"Failures\": 7\n      },\n      {\n        \"Account\": \"bob@example.com\",\n        \"IPAddress\": \"203.0.113.11\",\n        \"Failures\": 5\n      }\n    ],\n    \"row_count\": 2\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"execute_query\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.1",
                 "name": "Azure Log Analytics",
                 "operationTitle": "Execute Query",
                 "step_variables": [],
@@ -152,7 +160,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "62eaf926-e40e-56e2-b925-e2809c9c2507"
+              "uuid": "52d70da9-dd34-5e09-a072-25605bc3b098"
             },
             {
               "@type": "WorkflowStep",
@@ -163,13 +171,13 @@
                   {
                     "option": "Hunt returned rows",
                     "condition": "{{ vars.steps.Run_Hunt.data.row_count | default(0) > 0 }}",
-                    "step_iri": "/api/3/workflow_steps/1eb71b5b-923c-5d84-ae52-91ac979a125c",
+                    "step_iri": "/api/3/workflow_steps/a3305ab2-3b3b-5cc9-aeec-8067554ba83b",
                     "step_name": "Save Query"
                   },
                   {
                     "option": "Else",
                     "default": true,
-                    "step_iri": "/api/3/workflow_steps/a1828484-0485-5ec6-b471-09ed8bcd21a0",
+                    "step_iri": "/api/3/workflow_steps/58cb70f5-9a47-5ebd-afb7-3bcb532dcf0b",
                     "step_name": "Mark No Rows"
                   }
                 ]
@@ -179,7 +187,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/12254cf5-5db7-4b1a-8cb1-3af081924b28",
               "group": null,
-              "uuid": "754e98dd-2f1c-5ff0-bcdf-8ea085268af8"
+              "uuid": "7db70b80-c79b-589b-9932-164b666de72f"
             },
             {
               "@type": "WorkflowStep",
@@ -188,7 +196,7 @@
               "arguments": {
                 "connector": "azure-log-analytics-v2",
                 "operation": "create_saved_searches",
-                "config": "f5c4862d-bddd-4dce-91b0-17a289bad712",
+                "config": "",
                 "params": {
                   "savedSearchId": "{{ vars.saved_search_id }}",
                   "category": "{{ vars.category }}",
@@ -196,7 +204,7 @@
                   "query": "{{ vars.query }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.OperationalInsights/workspaces/contoso-workspace/savedSearches/AzureLogAnalyticsV2FailedSignIns\",\n    \"name\": \"AzureLogAnalyticsV2FailedSignIns\",\n    \"etag\": \"W/\\\"datetime'2000-01-01T00%3A00%3A00.0000000Z'\\\"\",\n    \"type\": \"Microsoft.OperationalInsights/savedSearches\",\n    \"properties\": {\n      \"category\": \"Sign-in hunts\",\n      \"displayName\": \"Failed sign-ins (v2 hunt)\",\n      \"query\": \"SeedAuth_CL | where ResultCode != 0 | summarize Failures = count() by Account, IPAddress | order by Failures desc\",\n      \"version\": 2\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"create_saved_searches\"\n}",
-                "version": "3.0.0",
+                "version": "3.0.1",
                 "name": "Azure Log Analytics",
                 "operationTitle": "Create Saved Search",
                 "step_variables": [],
@@ -207,7 +215,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "1eb71b5b-923c-5d84-ae52-91ac979a125c"
+              "uuid": "a3305ab2-3b3b-5cc9-aeec-8067554ba83b"
             },
             {
               "@type": "WorkflowStep",
@@ -223,7 +231,7 @@
               "left": "200",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "6b5ce936-bb9c-50a5-9eef-16acb577aa58"
+              "uuid": "ccb3867c-1d30-54ad-9626-3d523549f051"
             },
             {
               "@type": "WorkflowStep",
@@ -239,7 +247,7 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
               "group": null,
-              "uuid": "a1828484-0485-5ec6-b471-09ed8bcd21a0"
+              "uuid": "58cb70f5-9a47-5ebd-afb7-3bcb532dcf0b"
             },
             {
               "@type": "WorkflowStep",
@@ -250,7 +258,7 @@
                 "operation": "no_op",
                 "config": "",
                 "params": {},
-                "version": "3.7.3",
+                "version": "3.7.2",
                 "name": "Utilities",
                 "operationTitle": "Utils: No Operation",
                 "step_variables": [],
@@ -261,96 +269,1076 @@
               "left": "540",
               "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
               "group": null,
-              "uuid": "b63504da-b541-5d40-b055-a07dddd96bcc"
+              "uuid": "d8353124-29e8-575b-8d12-48977dc2ade0"
             }
           ],
           "routes": [
             {
               "@type": "WorkflowRoute",
               "name": "Start -> Resolve Inputs",
-              "targetStep": "/api/3/workflow_steps/ae12028f-d835-5912-ba9c-d6b2b12762f0",
-              "sourceStep": "/api/3/workflow_steps/a5f5ba47-c240-5331-a03b-b612b4dd7a1e",
+              "targetStep": "/api/3/workflow_steps/68d6dd3a-790f-511c-9482-dc5a060ba4fd",
+              "sourceStep": "/api/3/workflow_steps/d22001db-cd0c-5745-bd4b-c0943189bcc1",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "97d591fe-905f-5337-a460-696945aafdd5"
+              "uuid": "2b9ba24c-7b3d-562a-bb36-057c05a89aa2"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Resolve Inputs -> Run Hunt",
-              "targetStep": "/api/3/workflow_steps/62eaf926-e40e-56e2-b925-e2809c9c2507",
-              "sourceStep": "/api/3/workflow_steps/ae12028f-d835-5912-ba9c-d6b2b12762f0",
+              "targetStep": "/api/3/workflow_steps/52d70da9-dd34-5e09-a072-25605bc3b098",
+              "sourceStep": "/api/3/workflow_steps/68d6dd3a-790f-511c-9482-dc5a060ba4fd",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "4bca9b7f-b965-5800-affd-20d0a8691eaf"
+              "uuid": "9b663448-e3be-5fd6-82cb-47b575cdb433"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Run Hunt -> Has Rows",
-              "targetStep": "/api/3/workflow_steps/754e98dd-2f1c-5ff0-bcdf-8ea085268af8",
-              "sourceStep": "/api/3/workflow_steps/62eaf926-e40e-56e2-b925-e2809c9c2507",
+              "targetStep": "/api/3/workflow_steps/7db70b80-c79b-589b-9932-164b666de72f",
+              "sourceStep": "/api/3/workflow_steps/52d70da9-dd34-5e09-a072-25605bc3b098",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "80527f63-d8b5-5106-bd38-6be95a18353c"
+              "uuid": "09cf4519-d242-572f-ae79-9b6618b110c0"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Has Rows -> Save Query",
-              "targetStep": "/api/3/workflow_steps/1eb71b5b-923c-5d84-ae52-91ac979a125c",
-              "sourceStep": "/api/3/workflow_steps/754e98dd-2f1c-5ff0-bcdf-8ea085268af8",
+              "targetStep": "/api/3/workflow_steps/a3305ab2-3b3b-5cc9-aeec-8067554ba83b",
+              "sourceStep": "/api/3/workflow_steps/7db70b80-c79b-589b-9932-164b666de72f",
               "label": "Hunt returned rows",
               "isExecuted": false,
               "group": null,
-              "uuid": "4d4d38a1-f77f-56fe-9a4d-5ff4015a1ae5"
+              "uuid": "c412d3f1-5d45-523a-91a8-00c09c29f07c"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Has Rows -> Mark No Rows",
-              "targetStep": "/api/3/workflow_steps/a1828484-0485-5ec6-b471-09ed8bcd21a0",
-              "sourceStep": "/api/3/workflow_steps/754e98dd-2f1c-5ff0-bcdf-8ea085268af8",
+              "targetStep": "/api/3/workflow_steps/58cb70f5-9a47-5ebd-afb7-3bcb532dcf0b",
+              "sourceStep": "/api/3/workflow_steps/7db70b80-c79b-589b-9932-164b666de72f",
               "label": "Else",
               "isExecuted": false,
               "group": null,
-              "uuid": "195df705-6611-5003-8ce0-d61e4cfdc359"
+              "uuid": "ccc8b63c-a246-59d6-ba0b-d65daa36f36d"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Save Query -> Mark Saved",
-              "targetStep": "/api/3/workflow_steps/6b5ce936-bb9c-50a5-9eef-16acb577aa58",
-              "sourceStep": "/api/3/workflow_steps/1eb71b5b-923c-5d84-ae52-91ac979a125c",
+              "targetStep": "/api/3/workflow_steps/ccb3867c-1d30-54ad-9626-3d523549f051",
+              "sourceStep": "/api/3/workflow_steps/a3305ab2-3b3b-5cc9-aeec-8067554ba83b",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "2e6f02b6-d050-50a3-9aa6-b606a2ce2af9"
+              "uuid": "3f592bfa-bdd9-5f0f-9b09-5ddd5ae9e853"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark Saved -> End Hunt",
-              "targetStep": "/api/3/workflow_steps/b63504da-b541-5d40-b055-a07dddd96bcc",
-              "sourceStep": "/api/3/workflow_steps/6b5ce936-bb9c-50a5-9eef-16acb577aa58",
+              "targetStep": "/api/3/workflow_steps/d8353124-29e8-575b-8d12-48977dc2ade0",
+              "sourceStep": "/api/3/workflow_steps/ccb3867c-1d30-54ad-9626-3d523549f051",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "3bf250a0-7552-5d46-a447-76211c2d008c"
+              "uuid": "9a4b0526-323d-5abc-b1bd-7ab0f0e63b51"
             },
             {
               "@type": "WorkflowRoute",
               "name": "Mark No Rows -> End Hunt",
-              "targetStep": "/api/3/workflow_steps/b63504da-b541-5d40-b055-a07dddd96bcc",
-              "sourceStep": "/api/3/workflow_steps/a1828484-0485-5ec6-b471-09ed8bcd21a0",
+              "targetStep": "/api/3/workflow_steps/d8353124-29e8-575b-8d12-48977dc2ade0",
+              "sourceStep": "/api/3/workflow_steps/58cb70f5-9a47-5ebd-afb7-3bcb532dcf0b",
               "label": null,
               "isExecuted": false,
               "group": null,
-              "uuid": "951f7605-a66d-58eb-87c1-4436c42420fb"
+              "uuid": "9848dd38-ed4f-5b45-bce9-19026c042e5f"
             }
           ],
           "groups": [],
           "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
           "playbookOrigin": null,
           "isEditable": true,
-          "uuid": "cbcf34f9-e48b-566f-b1c2-27809d7843c3",
+          "uuid": "1d6eff5d-43c7-504d-9400-7b2b380f9ccf",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Log Analytics: List Saved Searches",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the List Saved Searches operation of the Azure Log Analytics connector and returns a readable summary. Inputs: workspace_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "workspace_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687108,
+          "collection": "/api/3/workflow_collections/c7290eac-1030-58d6-977c-0f915a0dfe37",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/7badb283-2869-52d4-94a5-9efbd96b0dd4",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "workspace_name",
+                    "type": "string",
+                    "label": "Workspace Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Log Analytics: List Saved Searches",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "84f2aa1b-cb40-5e77-a523-670802b50e5a",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "workspace_name": "{{vars.request.data[\"workspace_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "7badb283-2869-52d4-94a5-9efbd96b0dd4"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-log-analytics-v2",
+                "operation": "list_saved_searches",
+                "params": {
+                  "workspace_name": "{{ vars.input.params.workspace_name }}"
+                },
+                "version": "3.0.1",
+                "name": "Azure Log Analytics",
+                "operationTitle": "List Saved Searches",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "078209d2-1673-50f7-b64e-ececd3824524"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "List Saved Searches: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value | length }} item(s) returned. First: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation).value[:3] | tojson | truncate(400) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "3f831547-0885-5244-8b9c-091ad8dbd6d0"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "5a3c3591-6299-595f-ab42-3dd15127e4ae"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/078209d2-1673-50f7-b64e-ececd3824524",
+              "sourceStep": "/api/3/workflow_steps/7badb283-2869-52d4-94a5-9efbd96b0dd4",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "14e99256-85f6-56fd-b68a-57223a91f758"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/3f831547-0885-5244-8b9c-091ad8dbd6d0",
+              "sourceStep": "/api/3/workflow_steps/078209d2-1673-50f7-b64e-ececd3824524",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d93d7932-a7d3-53c9-a771-7840f893d5ca"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/5a3c3591-6299-595f-ab42-3dd15127e4ae",
+              "sourceStep": "/api/3/workflow_steps/3f831547-0885-5244-8b9c-091ad8dbd6d0",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "84e42d8e-5da3-57f0-86db-f61f3de4d0f5"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "a72abb4d-df68-5ad4-8ad4-2aeb9ee8b118",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Log Analytics: Get Saved Search",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Get Saved Search operation of the Azure Log Analytics connector and returns a readable summary. Inputs: savedSearchId, workspace_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "savedSearchId",
+            "workspace_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687108,
+          "collection": "/api/3/workflow_collections/c7290eac-1030-58d6-977c-0f915a0dfe37",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/9c658557-7d08-5995-8b18-48f68a6e6285",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "savedSearchId",
+                    "type": "string",
+                    "label": "Saved Search ID",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "workspace_name",
+                    "type": "string",
+                    "label": "Workspace Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Log Analytics: Get Saved Search",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "40cd922f-d834-5e82-a2ea-d8bb726bee71",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "savedSearchId": "{{vars.request.data[\"savedSearchId\"]}}",
+                      "workspace_name": "{{vars.request.data[\"workspace_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "9c658557-7d08-5995-8b18-48f68a6e6285"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-log-analytics-v2",
+                "operation": "get_saved_searches",
+                "params": {
+                  "savedSearchId": "{{ vars.input.params.savedSearchId }}",
+                  "workspace_name": "{{ vars.input.params.workspace_name }}"
+                },
+                "version": "3.0.1",
+                "name": "Azure Log Analytics",
+                "operationTitle": "Get Saved Search",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "9b042cc5-60f3-5eb3-9373-6b4ed6ce8836"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Get Saved Search result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "4319566d-e913-5ff7-9fd2-a7d9532a954b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "4d76d2ce-43ba-528e-ae62-8842983e25e6"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/9b042cc5-60f3-5eb3-9373-6b4ed6ce8836",
+              "sourceStep": "/api/3/workflow_steps/9c658557-7d08-5995-8b18-48f68a6e6285",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "a6de0435-8ebe-57ce-b86a-0012147dcb7d"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/4319566d-e913-5ff7-9fd2-a7d9532a954b",
+              "sourceStep": "/api/3/workflow_steps/9b042cc5-60f3-5eb3-9373-6b4ed6ce8836",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "63a2989d-be68-5f5d-9e58-e46cc0209404"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/4d76d2ce-43ba-528e-ae62-8842983e25e6",
+              "sourceStep": "/api/3/workflow_steps/4319566d-e913-5ff7-9fd2-a7d9532a954b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "21c87843-82e5-5814-ac7b-ba607b89b2fc"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "05418576-6f3b-5c06-a485-b642ccd61335",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Log Analytics: Update Saved Search",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Update Saved Search operation of the Azure Log Analytics connector and returns a readable summary. Inputs: savedSearchId, workspace_name, category, displayName, query, additional_fields. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "savedSearchId",
+            "workspace_name",
+            "category",
+            "displayName",
+            "query",
+            "additional_fields"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687108,
+          "collection": "/api/3/workflow_collections/c7290eac-1030-58d6-977c-0f915a0dfe37",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/3224fa25-e39d-5175-8d84-2a93d6aac212",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "savedSearchId",
+                    "type": "string",
+                    "label": "Saved Search ID",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "workspace_name",
+                    "type": "string",
+                    "label": "Workspace Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "category",
+                    "type": "string",
+                    "label": "Category",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "displayName",
+                    "type": "string",
+                    "label": "Display Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "query",
+                    "type": "string",
+                    "label": "Query",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "additional_fields",
+                    "type": "string",
+                    "label": "Additional Fields",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Log Analytics: Update Saved Search",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "f6a2dafa-7748-55fa-bf6f-51e87951acd4",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "savedSearchId": "{{vars.request.data[\"savedSearchId\"]}}",
+                      "workspace_name": "{{vars.request.data[\"workspace_name\"]}}",
+                      "category": "{{vars.request.data[\"category\"]}}",
+                      "displayName": "{{vars.request.data[\"displayName\"]}}",
+                      "query": "{{vars.request.data[\"query\"]}}",
+                      "additional_fields": "{{vars.request.data[\"additional_fields\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "3224fa25-e39d-5175-8d84-2a93d6aac212"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-log-analytics-v2",
+                "operation": "update_saved_searches",
+                "params": {
+                  "savedSearchId": "{{ vars.input.params.savedSearchId }}",
+                  "workspace_name": "{{ vars.input.params.workspace_name }}",
+                  "category": "{{ vars.input.params.category }}",
+                  "displayName": "{{ vars.input.params.displayName }}",
+                  "query": "{{ vars.input.params.query }}",
+                  "additional_fields": "{{ vars.input.params.additional_fields }}"
+                },
+                "version": "3.0.1",
+                "name": "Azure Log Analytics",
+                "operationTitle": "Update Saved Search",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "68d04ed7-bfe0-5bbe-974c-4bfcf2840b53"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Update Saved Search result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "fb4a4aad-ff39-5c8e-b49e-bfafa6ade5ad"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "2a031e6c-ed83-5f47-b13a-6fc044baa581"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/68d04ed7-bfe0-5bbe-974c-4bfcf2840b53",
+              "sourceStep": "/api/3/workflow_steps/3224fa25-e39d-5175-8d84-2a93d6aac212",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "e911b71c-5585-5602-bc9c-02b4377ba0a9"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/fb4a4aad-ff39-5c8e-b49e-bfafa6ade5ad",
+              "sourceStep": "/api/3/workflow_steps/68d04ed7-bfe0-5bbe-974c-4bfcf2840b53",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "02bf1fbb-6c6c-536a-8418-5dcd36351ea0"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/2a031e6c-ed83-5f47-b13a-6fc044baa581",
+              "sourceStep": "/api/3/workflow_steps/fb4a4aad-ff39-5c8e-b49e-bfafa6ade5ad",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "6ce5ec35-4cf9-5d73-8274-92814e426f0e"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "af2c70d4-50b6-51a6-a1bb-499e974a41b8",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Log Analytics: Delete Saved Search",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Delete Saved Search operation of the Azure Log Analytics connector and returns a readable summary. Inputs: savedSearchId, workspace_name. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "savedSearchId",
+            "workspace_name"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687108,
+          "collection": "/api/3/workflow_collections/c7290eac-1030-58d6-977c-0f915a0dfe37",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/a3ed1c93-2dbf-5f58-b5c7-e2e576292cf2",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "savedSearchId",
+                    "type": "string",
+                    "label": "Saved Search ID",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "workspace_name",
+                    "type": "string",
+                    "label": "Workspace Name",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Log Analytics: Delete Saved Search",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "010ee7e8-41f5-5f17-879e-e8c230c59912",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "savedSearchId": "{{vars.request.data[\"savedSearchId\"]}}",
+                      "workspace_name": "{{vars.request.data[\"workspace_name\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "a3ed1c93-2dbf-5f58-b5c7-e2e576292cf2"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-log-analytics-v2",
+                "operation": "delete_saved_search",
+                "params": {
+                  "savedSearchId": "{{ vars.input.params.savedSearchId }}",
+                  "workspace_name": "{{ vars.input.params.workspace_name }}"
+                },
+                "version": "3.0.1",
+                "name": "Azure Log Analytics",
+                "operationTitle": "Delete Saved Search",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "47941b54-f7ec-5e80-a38f-fcbdccc0bd1b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Delete Saved Search result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "cab814eb-6874-57db-b9a8-f705d1a67bfe"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "617a9137-35c0-5b50-87f2-310265a64c2a"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/47941b54-f7ec-5e80-a38f-fcbdccc0bd1b",
+              "sourceStep": "/api/3/workflow_steps/a3ed1c93-2dbf-5f58-b5c7-e2e576292cf2",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "20144b97-c706-593a-a9bb-531fc3f6783b"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/cab814eb-6874-57db-b9a8-f705d1a67bfe",
+              "sourceStep": "/api/3/workflow_steps/47941b54-f7ec-5e80-a38f-fcbdccc0bd1b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "95068325-c7a3-599b-a3c8-056120c4234e"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/617a9137-35c0-5b50-87f2-310265a64c2a",
+              "sourceStep": "/api/3/workflow_steps/cab814eb-6874-57db-b9a8-f705d1a67bfe",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "57257d48-035e-5f47-ad47-297699a90a8c"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "6e30a5fd-f36e-5277-95dc-8fe11f5689f0",
+          "owners": [],
+          "isPrivate": false
+        },
+        {
+          "@type": "Workflow",
+          "name": "Azure Log Analytics: Execute API Request",
+          "aliasName": null,
+          "tag": "",
+          "recordTags": [],
+          "description": "Runs the Execute API Request operation of the Azure Log Analytics connector and returns a readable summary. Inputs: service, method, endpoint, query_params, request_body. Blank optional inputs are sent as empty values, so fill in only what the operation needs.",
+          "isActive": true,
+          "debug": false,
+          "singleRecordExecution": false,
+          "remoteExecutableFlag": 0,
+          "parameters": [
+            "service",
+            "method",
+            "endpoint",
+            "query_params",
+            "request_body"
+          ],
+          "synchronous": false,
+          "lastModifyDate": 1796687108,
+          "collection": "/api/3/workflow_collections/c7290eac-1030-58d6-977c-0f915a0dfe37",
+          "versions": [],
+          "triggerStep": "/api/3/workflow_steps/b863117e-43b3-51c2-8e35-5c739c5c226b",
+          "steps": [
+            {
+              "@type": "WorkflowStep",
+              "name": "Start",
+              "description": null,
+              "arguments": {
+                "inputVariables": [
+                  {
+                    "name": "service",
+                    "type": "string",
+                    "label": "Service",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "method",
+                    "type": "string",
+                    "label": "Method",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "endpoint",
+                    "type": "string",
+                    "label": "Endpoint",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "query_params",
+                    "type": "string",
+                    "label": "Query Parameters",
+                    "formType": "text",
+                    "dataType": "text"
+                  },
+                  {
+                    "name": "request_body",
+                    "type": "string",
+                    "label": "Request Body",
+                    "formType": "text",
+                    "dataType": "text"
+                  }
+                ],
+                "title": "Azure Log Analytics: Execute API Request",
+                "resources": [
+                  "incidents"
+                ],
+                "route": "6ba473c8-0f1b-5430-91d3-a735b71a25e5",
+                "step_variables": {
+                  "input": {
+                    "params": {
+                      "service": "{{vars.request.data[\"service\"]}}",
+                      "method": "{{vars.request.data[\"method\"]}}",
+                      "endpoint": "{{vars.request.data[\"endpoint\"]}}",
+                      "query_params": "{{vars.request.data[\"query_params\"]}}",
+                      "request_body": "{{vars.request.data[\"request_body\"]}}"
+                    },
+                    "records": "{{vars.input.records}}"
+                  }
+                },
+                "triggerOnSource": true,
+                "triggerOnReplicate": false,
+                "noRecordExecution": true,
+                "singleRecordExecution": false,
+                "__triggerLimit": true,
+                "executeButtonText": "Execute",
+                "showToasterMessage": {
+                  "visible": false,
+                  "messageVisible": true
+                },
+                "displayConditions": {
+                  "incidents": {
+                    "sort": [],
+                    "limit": 30,
+                    "logic": "AND",
+                    "filters": []
+                  }
+                }
+              },
+              "status": null,
+              "top": "120",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/f414d039-bb0d-4e59-9c39-a8f1e880b18a",
+              "group": null,
+              "uuid": "b863117e-43b3-51c2-8e35-5c739c5c226b"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Run Operation",
+              "description": null,
+              "arguments": {
+                "connector": "azure-log-analytics-v2",
+                "operation": "execute_api_request",
+                "params": {
+                  "service": "{{ vars.input.params.service }}",
+                  "method": "{{ vars.input.params.method }}",
+                  "endpoint": "{{ vars.input.params.endpoint }}",
+                  "query_params": "{{ vars.input.params.query_params }}",
+                  "request_body": "{{ vars.input.params.request_body }}"
+                },
+                "version": "3.0.1",
+                "name": "Azure Log Analytics",
+                "operationTitle": "Execute API Request",
+                "step_variables": [],
+                "pickFromTenant": false,
+                "config": ""
+              },
+              "status": null,
+              "top": "250",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "033dc27c-0a14-5404-8921-dd68b73f68ab"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "Summarise",
+              "description": null,
+              "arguments": {
+                "summary": "Execute API Request result: {{ (vars.steps.Run_Operation.data or vars.steps.Run_Operation) | tojson | truncate(600) }}"
+              },
+              "status": null,
+              "top": "380",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/04d0cf46-b6a8-42c4-8683-60a7eaa69e8f",
+              "group": null,
+              "uuid": "134295dd-f7a0-5cee-af9a-9f22fd1be31f"
+            },
+            {
+              "@type": "WorkflowStep",
+              "name": "End",
+              "description": null,
+              "arguments": {
+                "connector": "cyops_utilities",
+                "operation": "no_op",
+                "config": "",
+                "params": {},
+                "version": "3.7.2",
+                "name": "Utilities",
+                "operationTitle": "Utils: No Operation",
+                "step_variables": [],
+                "pickFromTenant": false
+              },
+              "status": null,
+              "top": "510",
+              "left": "200",
+              "stepType": "/api/3/workflow_step_types/0bfed618-0316-11e7-93ae-92361f002671",
+              "group": null,
+              "uuid": "c8c97eb7-9839-5492-8b73-09ea98c9bb32"
+            }
+          ],
+          "routes": [
+            {
+              "@type": "WorkflowRoute",
+              "name": "Start -> Run Operation",
+              "targetStep": "/api/3/workflow_steps/033dc27c-0a14-5404-8921-dd68b73f68ab",
+              "sourceStep": "/api/3/workflow_steps/b863117e-43b3-51c2-8e35-5c739c5c226b",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "7619f7a3-e0e1-523b-8fd2-9b622351d849"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Run Operation -> Summarise",
+              "targetStep": "/api/3/workflow_steps/134295dd-f7a0-5cee-af9a-9f22fd1be31f",
+              "sourceStep": "/api/3/workflow_steps/033dc27c-0a14-5404-8921-dd68b73f68ab",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "d98fe9ab-ae7f-50b0-92da-f5bf7878baf4"
+            },
+            {
+              "@type": "WorkflowRoute",
+              "name": "Summarise -> End",
+              "targetStep": "/api/3/workflow_steps/c8c97eb7-9839-5492-8b73-09ea98c9bb32",
+              "sourceStep": "/api/3/workflow_steps/134295dd-f7a0-5cee-af9a-9f22fd1be31f",
+              "label": null,
+              "isExecuted": false,
+              "group": null,
+              "uuid": "18aa4819-04c3-5551-8726-e59e1ef85c56"
+            }
+          ],
+          "groups": [],
+          "priority": "/api/3/picklists/9e8d41e4-8ada-4a2c-bd02-07f62c6d0a00",
+          "playbookOrigin": null,
+          "isEditable": true,
+          "uuid": "72bce100-7d9d-5a86-beef-0d730ac09ddc",
           "owners": [],
           "isPrivate": false
         }
