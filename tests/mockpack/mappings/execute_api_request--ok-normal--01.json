@@ -1,0 +1,75 @@
+{
+  "name": "execute_api_request ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/law-example",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2022-10-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "96540ec0-8035-58d8-b479-523ad461ccbf"
+    },
+    "jsonBody": {
+      "properties": {
+        "customerId": "874b8509-be45-5eba-896a-cd1026e550ab",
+        "provisioningState": "Succeeded",
+        "sku": {
+          "name": "PerGB2018",
+          "lastSkuUpdate": "1970-01-01T15:48:22.2846867Z"
+        },
+        "retentionInDays": 30,
+        "features": {
+          "legacy": 0,
+          "searchVersion": 1,
+          "enableLogAccessUsingOnlyResourcePermissions": true,
+          "unifiedSentinelBillingOnly": true
+        },
+        "workspaceCapping": {
+          "dailyQuotaGb": -1.0,
+          "quotaNextResetTime": "1970-01-01T09:00:00Z",
+          "dataIngestionStatus": "RespectQuota"
+        },
+        "publicNetworkAccessForIngestion": "Enabled",
+        "publicNetworkAccessForQuery": "Enabled",
+        "createdDate": "1970-01-01T15:48:22.2846867Z",
+        "modifiedDate": "1970-01-01T15:48:34.4864072Z"
+      },
+      "location": "eastus",
+      "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/law-example",
+      "name": "law-example",
+      "type": "Microsoft.OperationalInsights/workspaces",
+      "etag": "\"ad2eecea-3582-5083-a754-be18e32e07b4\""
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2022-10-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "execute_api_request--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

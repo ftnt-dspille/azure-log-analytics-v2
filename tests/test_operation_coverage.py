@@ -32,7 +32,7 @@ REQUIRED_STATUS = ("400", "401", "403", "404", "429")
 GUID = re.compile(r"(?i)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b")
 ZERO_GUID = "00000000-0000-0000-0000-000000000000"
 #: documented API versions and the placeholder date (not capture dates)
-ALLOWED_DATES = {"2000-01-01", "2020-08-01", "2022-10-27"}
+ALLOWED_DATES = {"2022-10-01", "2000-01-01", "2020-08-01", "2022-10-27"}
 
 
 def _test_text() -> str:

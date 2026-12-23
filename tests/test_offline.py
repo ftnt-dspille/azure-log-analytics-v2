@@ -91,9 +91,11 @@ def test_missing_credentials_are_refused(config):
         AzureClient(dict(config, client_id=""))
 
 
-def test_plain_http_is_refused_except_for_loopback(config):
-    with pytest.raises(ConnectorError, match="https"):
-        AzureClient(dict(config, management_host="http://example.com"))
+@pytest.mark.parametrize("host", ["ftp://example.com", "example.com", "https://user:secret@example.com",
+                                  "https://example.com?x=1"])
+def test_an_endpoint_that_is_not_a_plain_http_url_is_refused(config, host):
+    with pytest.raises(ConnectorError, match="http or https URL"):
+        AzureClient(dict(config, management_host=host))
 
 
 # --- Log Analytics query -------------------------------------------------------

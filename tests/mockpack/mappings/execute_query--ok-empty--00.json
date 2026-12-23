@@ -1,0 +1,233 @@
+{
+  "name": "execute_query ok-empty step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/7b5e151a-0dc4-50fd-b691-360f35f13756/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "5035d33d-935e-53b3-a566-efc56e4193c6"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_query",
+      "case": "ok-empty",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=dad70caa-d6ff-5f0d-91a5-5132280a09d1&client_secret=REDACTED&scope=https%3A%2F%2Fapi.loganalytics.io%2F.default"
+      },
+      "host": "login",
+      "case_meta": {
+        "config": {
+          "tenant_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "client_id": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+          "client_secret": "REDACTED",
+          "subscription_id": "be6619e1-31f6-52d3-8184-eb63f10fa183",
+          "resource_group_name": "rg-example",
+          "workspace_id": "874b8509-be45-5eba-896a-cd1026e550ab",
+          "workspace_name": "law-example",
+          "verify_ssl": true
+        },
+        "params": {
+          "query": "Heartbeat | where 1 == 0",
+          "timespan": "P1D"
+        },
+        "variant": "empty",
+        "data_class": "tenant",
+        "note": "Read-only KQL over POST.",
+        "result": {
+          "tables": [
+            {
+              "name": "PrimaryResult",
+              "columns": [
+                {
+                  "name": "TenantId",
+                  "type": "string"
+                },
+                {
+                  "name": "SourceSystem",
+                  "type": "string"
+                },
+                {
+                  "name": "TimeGenerated",
+                  "type": "datetime"
+                },
+                {
+                  "name": "MG",
+                  "type": "string"
+                },
+                {
+                  "name": "ManagementGroupName",
+                  "type": "string"
+                },
+                {
+                  "name": "SourceComputerId",
+                  "type": "string"
+                },
+                {
+                  "name": "ComputerIP",
+                  "type": "string"
+                },
+                {
+                  "name": "Computer",
+                  "type": "string"
+                },
+                {
+                  "name": "Category",
+                  "type": "string"
+                },
+                {
+                  "name": "OSType",
+                  "type": "string"
+                },
+                {
+                  "name": "OSName",
+                  "type": "string"
+                },
+                {
+                  "name": "OSMajorVersion",
+                  "type": "string"
+                },
+                {
+                  "name": "OSMinorVersion",
+                  "type": "string"
+                },
+                {
+                  "name": "Version",
+                  "type": "string"
+                },
+                {
+                  "name": "SCAgentChannel",
+                  "type": "string"
+                },
+                {
+                  "name": "IsGatewayInstalled",
+                  "type": "bool"
+                },
+                {
+                  "name": "RemoteIPLongitude",
+                  "type": "real"
+                },
+                {
+                  "name": "RemoteIPLatitude",
+                  "type": "real"
+                },
+                {
+                  "name": "RemoteIPCountry",
+                  "type": "string"
+                },
+                {
+                  "name": "SubscriptionId",
+                  "type": "string"
+                },
+                {
+                  "name": "ResourceGroup",
+                  "type": "string"
+                },
+                {
+                  "name": "ResourceProvider",
+                  "type": "string"
+                },
+                {
+                  "name": "Resource",
+                  "type": "string"
+                },
+                {
+                  "name": "ResourceId",
+                  "type": "string"
+                },
+                {
+                  "name": "ResourceType",
+                  "type": "string"
+                },
+                {
+                  "name": "ComputerEnvironment",
+                  "type": "string"
+                },
+                {
+                  "name": "Solutions",
+                  "type": "string"
+                },
+                {
+                  "name": "VMUUID",
+                  "type": "string"
+                },
+                {
+                  "name": "ComputerPrivateIPs",
+                  "type": "dynamic"
+                },
+                {
+                  "name": "Type",
+                  "type": "string"
+                },
+                {
+                  "name": "_ResourceId",
+                  "type": "string"
+                }
+              ],
+              "rows": []
+            }
+          ],
+          "primary_table": "PrimaryResult",
+          "columns": [
+            "TenantId",
+            "SourceSystem",
+            "TimeGenerated",
+            "MG",
+            "ManagementGroupName",
+            "SourceComputerId",
+            "ComputerIP",
+            "Computer",
+            "Category",
+            "OSType",
+            "OSName",
+            "OSMajorVersion",
+            "OSMinorVersion",
+            "Version",
+            "SCAgentChannel",
+            "IsGatewayInstalled",
+            "RemoteIPLongitude",
+            "RemoteIPLatitude",
+            "RemoteIPCountry",
+            "SubscriptionId",
+            "ResourceGroup",
+            "ResourceProvider",
+            "Resource",
+            "ResourceId",
+            "ResourceType",
+            "ComputerEnvironment",
+            "Solutions",
+            "VMUUID",
+            "ComputerPrivateIPs",
+            "Type",
+            "_ResourceId"
+          ],
+          "records": [],
+          "row_count": 0
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "execute_query--ok-empty",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

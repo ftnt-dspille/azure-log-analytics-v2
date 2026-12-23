@@ -9,7 +9,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Azure Log Analytics - 3.0.1",
+      "name": "Sample - Azure Log Analytics - 3.0.2",
       "description": "Use-case playbooks for the \"Azure Log Analytics\" v2 connector: a KQL hunt that saves its query as a saved search when it finds rows. Clone these into your own collection before editing; the sample collection is replaced on connector upgrade.",
       "visible": true,
       "image": null,
@@ -149,7 +149,7 @@
                   "query": "{{ vars.query }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"tables\": [\n      {\n        \"name\": \"PrimaryResult\",\n        \"columns\": [\n          {\n            \"name\": \"Account\",\n            \"type\": \"string\"\n          },\n          {\n            \"name\": \"IPAddress\",\n            \"type\": \"string\"\n          },\n          {\n            \"name\": \"Failures\",\n            \"type\": \"long\"\n          }\n        ],\n        \"rows\": [\n          [\n            \"alice@example.com\",\n            \"203.0.113.10\",\n            7\n          ],\n          [\n            \"bob@example.com\",\n            \"203.0.113.11\",\n            5\n          ]\n        ]\n      }\n    ],\n    \"primary_table\": \"PrimaryResult\",\n    \"columns\": [\n      \"Account\",\n      \"IPAddress\",\n      \"Failures\"\n    ],\n    \"records\": [\n      {\n        \"Account\": \"alice@example.com\",\n        \"IPAddress\": \"203.0.113.10\",\n        \"Failures\": 7\n      },\n      {\n        \"Account\": \"bob@example.com\",\n        \"IPAddress\": \"203.0.113.11\",\n        \"Failures\": 5\n      }\n    ],\n    \"row_count\": 2\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"execute_query\"\n}",
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Log Analytics",
                 "operationTitle": "Execute Query",
                 "step_variables": [],
@@ -204,7 +204,7 @@
                   "query": "{{ vars.query }}"
                 },
                 "mock_result": "{\n  \"data\": {\n    \"id\": \"/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/contoso-rg/providers/Microsoft.OperationalInsights/workspaces/contoso-workspace/savedSearches/AzureLogAnalyticsV2FailedSignIns\",\n    \"name\": \"AzureLogAnalyticsV2FailedSignIns\",\n    \"etag\": \"W/\\\"datetime'2000-01-01T00%3A00%3A00.0000000Z'\\\"\",\n    \"type\": \"Microsoft.OperationalInsights/savedSearches\",\n    \"properties\": {\n      \"category\": \"Sign-in hunts\",\n      \"displayName\": \"Failed sign-ins (v2 hunt)\",\n      \"query\": \"SeedAuth_CL | where ResultCode != 0 | summarize Failures = count() by Account, IPAddress | order by Failures desc\",\n      \"version\": 2\n    }\n  },\n  \"status\": \"success\",\n  \"message\": \"\",\n  \"operation\": \"create_saved_searches\"\n}",
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Log Analytics",
                 "operationTitle": "Create Saved Search",
                 "step_variables": [],
@@ -445,7 +445,7 @@
                 "params": {
                   "workspace_name": "{{ vars.input.params.workspace_name }}"
                 },
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Log Analytics",
                 "operationTitle": "List Saved Searches",
                 "step_variables": [],
@@ -629,7 +629,7 @@
                   "savedSearchId": "{{ vars.input.params.savedSearchId }}",
                   "workspace_name": "{{ vars.input.params.workspace_name }}"
                 },
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Log Analytics",
                 "operationTitle": "Get Saved Search",
                 "step_variables": [],
@@ -853,7 +853,7 @@
                   "query": "{{ vars.input.params.query }}",
                   "additional_fields": "{{ vars.input.params.additional_fields }}"
                 },
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Log Analytics",
                 "operationTitle": "Update Saved Search",
                 "step_variables": [],
@@ -1037,7 +1037,7 @@
                   "savedSearchId": "{{ vars.input.params.savedSearchId }}",
                   "workspace_name": "{{ vars.input.params.workspace_name }}"
                 },
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Log Analytics",
                 "operationTitle": "Delete Saved Search",
                 "step_variables": [],
@@ -1251,7 +1251,7 @@
                   "query_params": "{{ vars.input.params.query_params }}",
                   "request_body": "{{ vars.input.params.request_body }}"
                 },
-                "version": "3.0.1",
+                "version": "3.0.2",
                 "name": "Azure Log Analytics",
                 "operationTitle": "Execute API Request",
                 "step_variables": [],

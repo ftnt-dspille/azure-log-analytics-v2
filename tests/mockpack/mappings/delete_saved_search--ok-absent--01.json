@@ -1,0 +1,43 @@
+{
+  "name": "delete_saved_search ok-absent step 1",
+  "priority": 5,
+  "request": {
+    "method": "DELETE",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/law-example/savedSearches/mockpack-throwaway-search",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2020-08-01"
+      }
+    }
+  },
+  "response": {
+    "status": 204,
+    "headers": {
+      "x-ms-request-id": "2e912371-392d-5c95-ab9b-39e3b45e811f"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_saved_search",
+      "case": "ok-absent",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2020-08-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "delete_saved_search--ok-absent",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

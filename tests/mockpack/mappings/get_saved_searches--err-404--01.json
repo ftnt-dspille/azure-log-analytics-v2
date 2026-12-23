@@ -1,0 +1,43 @@
+{
+  "name": "get_saved_searches err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/law-example/savedSearches/mockpack-no-such-search",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2020-08-01"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "x-ms-request-id": "5829ae26-a85a-5b61-92c2-36da7e9ddf2e"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_saved_searches",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2020-08-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "get_saved_searches--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

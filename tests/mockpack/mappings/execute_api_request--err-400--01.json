@@ -1,0 +1,67 @@
+{
+  "name": "execute_api_request err-400 step 1",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/law-example/savedSearches/mockpack-bad",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2020-08-01"
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json",
+      "x-ms-request-id": "34886702-edf8-5e95-9a61-81b9557a4293"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "InvalidInput",
+        "message": "One or more errors occurred. Operation Id: 'c97ef8fa143e565e8ee42db8e828d211'",
+        "details": [
+          {
+            "code": "InvalidParameter",
+            "message": "The supplied payload is not valid for the request. Missing 'properties.displayName' field.",
+            "target": "properties.displayName"
+          },
+          {
+            "code": "InvalidParameter",
+            "message": "The supplied payload is not valid for the request. Missing 'properties.query' field.",
+            "target": "properties.query"
+          },
+          {
+            "code": "InvalidParameter",
+            "message": "The supplied payload is not valid for the request. Missing 'properties.category' field.",
+            "target": "properties.category"
+          }
+        ]
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-400",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2020-08-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"properties\": {}}"
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "execute_api_request--err-400",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

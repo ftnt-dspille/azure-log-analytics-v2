@@ -1,0 +1,45 @@
+{
+  "name": "list_saved_searches err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/law-does-not-exist/savedSearches",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2020-08-01"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "6af00ca0-b169-544c-8c49-95745e416d9c"
+    },
+    "jsonBody": "{\"error\":{\"code\":\"ResourceNotFound\",\"message\":\"The Resource 'Microsoft.OperationalInsights/workspaces/law-does-not-exist' under resource group 'rg-example' was not found. For more details please go to https://aka.ms/ARMResourceNotFoundFix\"}}"
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "list_saved_searches",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2020-08-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "list_saved_searches--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

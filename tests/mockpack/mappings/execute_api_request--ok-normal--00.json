@@ -1,0 +1,103 @@
+{
+  "name": "execute_api_request ok-normal step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/7b5e151a-0dc4-50fd-b691-360f35f13756/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "19a7b028-e356-51c8-a74e-bec2b2019bad"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=dad70caa-d6ff-5f0d-91a5-5132280a09d1&client_secret=REDACTED&scope=https%3A%2F%2Fmanagement.azure.com%2F.default"
+      },
+      "host": "login",
+      "case_meta": {
+        "config": {
+          "tenant_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "client_id": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+          "client_secret": "REDACTED",
+          "subscription_id": "be6619e1-31f6-52d3-8184-eb63f10fa183",
+          "resource_group_name": "rg-example",
+          "workspace_id": "874b8509-be45-5eba-896a-cd1026e550ab",
+          "workspace_name": "law-example",
+          "verify_ssl": true
+        },
+        "params": {
+          "service": "management",
+          "method": "GET",
+          "endpoint": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/law-example",
+          "query_params": {
+            "api-version": "2022-10-01"
+          }
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "service": "management",
+          "method": "GET",
+          "endpoint": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/law-example",
+          "response": {
+            "properties": {
+              "customerId": "874b8509-be45-5eba-896a-cd1026e550ab",
+              "provisioningState": "Succeeded",
+              "sku": {
+                "name": "PerGB2018",
+                "lastSkuUpdate": "1970-01-01T15:48:22.2846867Z"
+              },
+              "retentionInDays": 30,
+              "features": {
+                "legacy": 0,
+                "searchVersion": 1,
+                "enableLogAccessUsingOnlyResourcePermissions": true,
+                "unifiedSentinelBillingOnly": true
+              },
+              "workspaceCapping": {
+                "dailyQuotaGb": -1.0,
+                "quotaNextResetTime": "1970-01-01T09:00:00Z",
+                "dataIngestionStatus": "RespectQuota"
+              },
+              "publicNetworkAccessForIngestion": "Enabled",
+              "publicNetworkAccessForQuery": "Enabled",
+              "createdDate": "1970-01-01T15:48:22.2846867Z",
+              "modifiedDate": "1970-01-01T15:48:34.4864072Z"
+            },
+            "location": "eastus",
+            "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/law-example",
+            "name": "law-example",
+            "type": "Microsoft.OperationalInsights/workspaces",
+            "etag": "\"ad2eecea-3582-5083-a754-be18e32e07b4\""
+          }
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "execute_api_request--ok-normal",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

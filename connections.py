@@ -12,7 +12,7 @@ import hashlib
 import json
 import threading
 import time
-from urllib.parse import urlparse
+from urllib.parse import urlsplit
 
 import requests
 
@@ -42,16 +42,28 @@ def _bool(value, default):
     return str(value).strip().lower() in ('true', '1', 'yes', 'on')
 
 
-def _host(value, default):
-    """A configured endpoint host. Only https is accepted, and plain http only for a loopback test double."""
-    value = (value or '').strip().rstrip('/')
+def _override(value, default: str, label: str) -> str:
+    """The base URL of an optional override field. Empty means the real service (``default``); anything else
+    must be an http(s) URL with no credentials, query or fragment, so a mock server or proxy can stand in."""
+    value = str(value or '').strip()
     if not value:
         return default
-    parsed = urlparse(value)
-    loopback = parsed.hostname in ('127.0.0.1', 'localhost')
-    if parsed.scheme != 'https' and not (parsed.scheme == 'http' and loopback):
-        raise ConnectorError('Endpoint hosts must use https: {0}'.format(parsed.scheme or 'no scheme'))
-    return value
+    try:
+        parts = urlsplit(value)
+        valid = (parts.scheme in ('http', 'https') and bool(parts.hostname) and not parts.username
+                 and not parts.password and not parts.query and not parts.fragment)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ConnectorError('%s must be an http or https URL without credentials, query or fragment: %r'
+                             % (label, value))
+    return value.rstrip('/')
+
+
+def _host(value, default):
+    """A configured endpoint (empty = the real service). A full http(s) URL is accepted so a sovereign cloud,
+    a proxy or a mock server can stand in; credentials, query and fragment are refused."""
+    return _override(value, default, 'Endpoint URL')
 
 
 def json_object(value, label):

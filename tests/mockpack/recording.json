@@ -1,0 +1,266 @@
+{
+  "_about": "Recording plan for mockpack record. $env:NAME values come from a local env file at run time and are never stored.",
+  "data_class": "tenant",
+  "connector_config": {
+    "tenant_id": "$env:M365_TENANT_ID",
+    "client_id": "$env:M365_CLIENT_ID",
+    "client_secret": "$env:M365_CLIENT_SECRET",
+    "subscription_id": "$env:MC_SUB_ID",
+    "resource_group_name": "rg-example",
+    "workspace_id": "$env:MC_LA_WS_ID",
+    "workspace_name": "law-example",
+    "verify_ssl": true
+  },
+  "source": {
+    "vendor": "Azure Monitor Log Analytics",
+    "api_version": "2020-08-01",
+    "docs": "https://learn.microsoft.com/azure/azure-monitor/logs/api/overview"
+  },
+  "cases": [
+    {
+      "operation": "execute_query",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "query": "Heartbeat | take 5",
+        "timespan": "P1D"
+      },
+      "note": "KQL queries travel as POST; the guard needs writes true, but the call is read-only.",
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MC_LA_WS_ID"
+      ]
+    },
+    {
+      "operation": "execute_query",
+      "case": "ok-empty",
+      "kind": "success",
+      "variant": "empty",
+      "params": {
+        "query": "Heartbeat | where 1 == 0",
+        "timespan": "P1D"
+      },
+      "note": "Read-only KQL over POST.",
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MC_LA_WS_ID"
+      ]
+    },
+    {
+      "operation": "execute_query",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "query": "Heartbeat | where | take"
+      },
+      "note": "Invalid KQL: the API answers 400 with a BadArgumentError body.",
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MC_LA_WS_ID"
+      ]
+    },
+    {
+      "operation": "execute_query",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {
+        "query": "Heartbeat | take 5"
+      },
+      "note": "Wrong client secret on purpose.",
+      "writes": true,
+      "throwaway_ids": [
+        "$env:MC_LA_WS_ID"
+      ]
+    },
+    {
+      "operation": "execute_query",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "workspace_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+        "query": "Heartbeat | take 5"
+      },
+      "note": "A workspace id that does not exist (or that the app cannot see): the API answers 404 WorkspaceNotFound.",
+      "writes": true,
+      "throwaway_ids": [
+        "7b5e151a-0dc4-50fd-b691-360f35f13756"
+      ]
+    },
+    {
+      "operation": "list_saved_searches",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {},
+      "writes": false
+    },
+    {
+      "operation": "list_saved_searches",
+      "case": "err-401",
+      "kind": "error",
+      "variant": "401",
+      "config": {
+        "client_secret": "REDACTED-wrong-on-purpose"
+      },
+      "params": {},
+      "note": "Wrong client secret on purpose.",
+      "writes": false
+    },
+    {
+      "operation": "list_saved_searches",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "permission",
+      "config": {
+        "workspace_name": "law-does-not-exist"
+      },
+      "params": {},
+      "note": "A workspace name that does not exist in the resource group (ARM answers 404 ResourceNotFound or 403).",
+      "writes": false
+    },
+    {
+      "operation": "get_saved_searches",
+      "case": "err-404",
+      "kind": "error",
+      "variant": "404",
+      "params": {
+        "savedSearchId": "mockpack-no-such-search"
+      },
+      "note": "Unknown saved search id.",
+      "writes": false
+    },
+    {
+      "operation": "create_saved_searches",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "savedSearchId": "mockpack-throwaway-search",
+        "category": "mockpack",
+        "displayName": "mockpack throwaway",
+        "query": "Heartbeat | take 1"
+      },
+      "note": "Needs Log Analytics Contributor (Microsoft.OperationalInsights/workspaces/savedSearches/write). Throwaway: deleted by the delete case below.",
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-search"
+      ]
+    },
+    {
+      "operation": "get_saved_searches",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "savedSearchId": "mockpack-throwaway-search"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-search"
+      ]
+    },
+    {
+      "operation": "update_saved_searches",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "savedSearchId": "mockpack-throwaway-search",
+        "category": "mockpack",
+        "displayName": "mockpack throwaway v2",
+        "query": "Heartbeat | take 2"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-search"
+      ]
+    },
+    {
+      "operation": "delete_saved_search",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "savedSearchId": "mockpack-throwaway-search"
+      },
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-search"
+      ]
+    },
+    {
+      "operation": "delete_saved_search",
+      "case": "ok-absent",
+      "kind": "success",
+      "variant": "absent",
+      "params": {
+        "savedSearchId": "mockpack-throwaway-search"
+      },
+      "note": "ARM answers success for deleting an absent saved search: the connector reports success.",
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-throwaway-search"
+      ]
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "ok-normal",
+      "kind": "success",
+      "variant": "normal",
+      "params": {
+        "service": "management",
+        "method": "GET",
+        "endpoint": "$env:MC_LA_ARM_WS",
+        "query_params": {
+          "api-version": "2022-10-01"
+        }
+      },
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "kind": "error",
+      "variant": "403",
+      "params": {
+        "service": "management",
+        "method": "GET",
+        "endpoint": "$env:MC_LA_ARM_WS_OTHER",
+        "query_params": {
+          "api-version": "2022-10-01"
+        }
+      },
+      "note": "A workspace in a resource group where the app holds no role: ARM answers 403 AuthorizationFailed. Reading a workspace needs Reader (Microsoft.OperationalInsights/workspaces/read).",
+      "writes": false
+    },
+    {
+      "operation": "execute_api_request",
+      "case": "err-400",
+      "kind": "error",
+      "variant": "400",
+      "params": {
+        "service": "management",
+        "method": "PUT",
+        "endpoint": "$env:MC_LA_ARM_SS_BAD",
+        "query_params": {
+          "api-version": "2020-08-01"
+        },
+        "request_body": {
+          "properties": {}
+        }
+      },
+      "note": "A saved search PUT without category, displayName or query is refused with 400.",
+      "writes": true,
+      "throwaway_ids": [
+        "mockpack-bad"
+      ]
+    }
+  ]
+}

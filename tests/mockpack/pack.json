@@ -1,0 +1,34 @@
+{
+  "schema_version": "1",
+  "name": "azure-log-analytics-v2",
+  "version": "3.0.1",
+  "vendor": "Azure Monitor Log Analytics",
+  "product": "Azure Log Analytics",
+  "connector": "query-azure-log-analytics-v2",
+  "operations": [
+    "execute_query",
+    "list_saved_searches",
+    "get_saved_searches",
+    "create_saved_searches",
+    "update_saved_searches",
+    "delete_saved_search",
+    "execute_api_request"
+  ],
+  "data_class": "tenant",
+  "recorded_at": null,
+  "sources": [
+    {
+      "vendor": "Azure Monitor Log Analytics",
+      "api_version": "2020-08-01"
+    }
+  ],
+  "api_version": "2020-08-01",
+  "hosts": {
+    "login": "https://login.microsoftonline.com",
+    "arm": "https://management.azure.com",
+    "loganalytics": "https://api.loganalytics.io"
+  },
+  "match": {
+    "query": "relaxed"
+  }
+}

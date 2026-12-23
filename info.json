@@ -3,7 +3,7 @@
   "category": "Analytics and SIEM",
   "name": "azure-log-analytics-v2",
   "label": "Azure Log Analytics",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "publisher": "Fortinet",
   "cs_approved": true,
   "cs_compatible": true,
@@ -95,33 +95,33 @@
       },
       {
         "title": "Authority Host",
-        "tooltip": "Optional. Leave empty for the public cloud (login.microsoftonline.com). Set it for a sovereign cloud or a test double.",
+        "tooltip": "Optional. Microsoft Entra ID login URL. Leave empty for the real service (https://login.microsoftonline.com); set to a sovereign cloud or a mock server for demos and tests.",
         "required": false,
         "editable": true,
         "visible": true,
         "type": "text",
         "name": "authority_host",
-        "description": "Optional. Leave empty for the public cloud (login.microsoftonline.com). Set it for a sovereign cloud or a test double."
+        "description": "Optional. Microsoft Entra ID login URL. Leave empty for the real service (https://login.microsoftonline.com); set to a sovereign cloud or a mock server for demos and tests."
       },
       {
         "title": "Management Host",
-        "tooltip": "Optional. Leave empty for https://management.azure.com.",
+        "tooltip": "Optional. Azure Resource Manager URL. Leave empty for the real service (https://management.azure.com); set to a mock server for demos and tests.",
         "required": false,
         "editable": true,
         "visible": true,
         "type": "text",
         "name": "management_host",
-        "description": "Optional. Leave empty for https://management.azure.com."
+        "description": "Optional. Azure Resource Manager URL. Leave empty for the real service (https://management.azure.com); set to a mock server for demos and tests."
       },
       {
         "title": "Log Analytics Host",
-        "tooltip": "Optional. Leave empty for https://api.loganalytics.io.",
+        "tooltip": "Optional. Log Analytics query URL. Leave empty for the real service (https://api.loganalytics.io); set to a mock server for demos and tests.",
         "required": false,
         "editable": true,
         "visible": true,
         "type": "text",
         "name": "loganalytics_host",
-        "description": "Optional. Leave empty for https://api.loganalytics.io."
+        "description": "Optional. Log Analytics query URL. Leave empty for the real service (https://api.loganalytics.io); set to a mock server for demos and tests."
       }
     ]
   },
@@ -460,7 +460,10 @@
           "visible": true,
           "type": "select",
           "name": "service",
-          "options": ["management", "loganalytics"],
+          "options": [
+            "management",
+            "loganalytics"
+          ],
           "value": "management",
           "tooltip": "Which Azure service the request goes to."
         },
@@ -472,7 +475,13 @@
           "visible": true,
           "type": "select",
           "name": "method",
-          "options": ["GET", "POST", "PUT", "PATCH", "DELETE"],
+          "options": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ],
           "value": "GET",
           "tooltip": "HTTP method."
         },

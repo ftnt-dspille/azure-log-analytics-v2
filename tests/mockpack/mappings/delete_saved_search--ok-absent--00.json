@@ -1,0 +1,66 @@
+{
+  "name": "delete_saved_search ok-absent step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/7b5e151a-0dc4-50fd-b691-360f35f13756/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "9d9ad21b-4f81-5b67-9ba9-6b8d9f12399f"
+    },
+    "jsonBody": {
+      "token_type": "Bearer",
+      "expires_in": 3599,
+      "ext_expires_in": 3599,
+      "access_token": "REDACTED"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "delete_saved_search",
+      "case": "ok-absent",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=dad70caa-d6ff-5f0d-91a5-5132280a09d1&client_secret=REDACTED&scope=https%3A%2F%2Fmanagement.azure.com%2F.default"
+      },
+      "host": "login",
+      "case_meta": {
+        "config": {
+          "tenant_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "client_id": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+          "client_secret": "REDACTED",
+          "subscription_id": "be6619e1-31f6-52d3-8184-eb63f10fa183",
+          "resource_group_name": "rg-example",
+          "workspace_id": "874b8509-be45-5eba-896a-cd1026e550ab",
+          "workspace_name": "law-example",
+          "verify_ssl": true
+        },
+        "params": {
+          "savedSearchId": "mockpack-throwaway-search"
+        },
+        "variant": "absent",
+        "data_class": "tenant",
+        "note": "ARM answers success for deleting an absent saved search: the connector reports success.",
+        "result": {
+          "result": "Deleted saved search mockpack-throwaway-search successfully",
+          "savedSearchId": "mockpack-throwaway-search"
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "delete_saved_search--ok-absent",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

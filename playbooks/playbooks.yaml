@@ -11,7 +11,7 @@
 # Live runs need the connector configured with an Entra ID app registration that can read the workspace
 # (Log Analytics Reader) and write saved searches (Log Analytics Contributor).
 
-collection: Sample - Azure Log Analytics - 3.0.1
+collection: Sample - Azure Log Analytics - 3.0.2
 description: >-
   Use-case playbooks for the "Azure Log Analytics" v2 connector: a KQL hunt that
   saves its query as a saved search when it finds rows. Clone these into your own

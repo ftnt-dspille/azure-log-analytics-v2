@@ -1,0 +1,50 @@
+{
+  "name": "execute_api_request err-403 step 1",
+  "priority": 5,
+  "request": {
+    "method": "GET",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/DefaultResourceGroup-EUS/providers/Microsoft.OperationalInsights/workspaces/DefaultWorkspace-be6619e1-31f6-52d3-8184-eb63f10fa183-EUS",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2022-10-01"
+      }
+    }
+  },
+  "response": {
+    "status": 403,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "0f37c372-ba83-5616-a771-87a0fed83807"
+    },
+    "jsonBody": {
+      "error": {
+        "code": "AuthorizationFailed",
+        "message": "The client 'dad70caa-d6ff-5f0d-91a5-5132280a09d1' with object id '1042e084-5f2d-5933-98d4-a3066448a38b' does not have authorization to perform action 'Microsoft.OperationalInsights/workspaces/read' over scope '/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/DefaultResourceGroup-EUS/providers/Microsoft.OperationalInsights/workspaces/DefaultWorkspace-be6619e1-31f6-52d3-8184-eb63f10fa183-EUS' or the scope is invalid. If access was recently granted, please refresh your credentials."
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_api_request",
+      "case": "err-403",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2022-10-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "execute_api_request--err-403",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

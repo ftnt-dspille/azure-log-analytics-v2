@@ -1,0 +1,51 @@
+{
+  "name": "execute_query err-404 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/v1/workspaces/b6ff826f-a114-5dfa-9d35-98081785a47a/query",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2022-10-27_Preview"
+      }
+    }
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "7a457da0-b2bd-5c26-9f24-a674ad968480"
+    },
+    "jsonBody": {
+      "error": {
+        "message": "The workspace could not be found",
+        "code": "WorkspaceNotFoundError",
+        "correlationId": "7a457da0-b2bd-5c26-9f24-a674ad968480"
+      }
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_query",
+      "case": "err-404",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2022-10-27_Preview"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"query\": \"Heartbeat | take 5\"}"
+      },
+      "host": "loganalytics"
+    }
+  },
+  "scenarioName": "execute_query--err-404",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

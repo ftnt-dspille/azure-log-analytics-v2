@@ -1,0 +1,56 @@
+{
+  "name": "update_saved_searches ok-normal step 1",
+  "priority": 5,
+  "request": {
+    "method": "PUT",
+    "urlPath": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/law-example/savedSearches/mockpack-throwaway-search",
+    "queryParameters": {
+      "api-version": {
+        "equalTo": "2020-08-01"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "50d23237-7213-5377-9feb-e2e897c21e05"
+    },
+    "jsonBody": {
+      "properties": {
+        "category": "mockpack",
+        "displayName": "mockpack throwaway v2",
+        "version": 2,
+        "query": "Heartbeat | take 2"
+      },
+      "id": "/subscriptions/be6619e1-31f6-52d3-8184-eb63f10fa183/resourceGroups/rg-example/providers/Microsoft.OperationalInsights/workspaces/law-example/savedSearches/mockpack-throwaway-search",
+      "name": "mockpack-throwaway-search",
+      "type": "Microsoft.OperationalInsights/savedSearches",
+      "etag": "W/\"datetime'2026-12-18T15%3A34%3A29.6857939Z'\""
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "update_saved_searches",
+      "case": "ok-normal",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {
+          "api-version": "2020-08-01"
+        },
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"properties\": {\"category\": \"mockpack\", \"displayName\": \"mockpack throwaway v2\", \"query\": \"Heartbeat | take 2\"}, \"etag\": \"*\"}"
+      },
+      "host": "arm"
+    }
+  },
+  "scenarioName": "update_saved_searches--ok-normal",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

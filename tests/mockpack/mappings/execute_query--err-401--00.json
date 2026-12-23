@@ -1,0 +1,71 @@
+{
+  "name": "execute_query err-401 step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/7b5e151a-0dc4-50fd-b691-360f35f13756/oauth2/v2.0/token"
+  },
+  "response": {
+    "status": 401,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ms-request-id": "ac8d7615-b198-5ffd-82cf-74314c33004d"
+    },
+    "jsonBody": {
+      "error": "invalid_client",
+      "error_description": "AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'dad70caa-d6ff-5f0d-91a5-5132280a09d1'. Trace ID: ac8d7615-b198-5ffd-82cf-74314c33004d Correlation ID: 214a1a22-a0b3-52b3-a8ae-1deaf443c1bc Timestamp: 1970-01-01 15:34:18Z",
+      "error_codes": [
+        7000215
+      ],
+      "timestamp": "1970-01-01 15:34:18Z",
+      "trace_id": "ac8d7615-b198-5ffd-82cf-74314c33004d",
+      "correlation_id": "214a1a22-a0b3-52b3-a8ae-1deaf443c1bc",
+      "error_uri": "{{pack.base_url}}/login/error?code=7000215"
+    },
+    "transformers": [
+      "response-template"
+    ]
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "execute_query",
+      "case": "err-401",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": false,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/x-www-form-urlencoded"
+        },
+        "request_body": "grant_type=client_credentials&client_id=dad70caa-d6ff-5f0d-91a5-5132280a09d1&client_secret=REDACTED&scope=https%3A%2F%2Fapi.loganalytics.io%2F.default"
+      },
+      "host": "login",
+      "case_meta": {
+        "config": {
+          "tenant_id": "7b5e151a-0dc4-50fd-b691-360f35f13756",
+          "client_id": "dad70caa-d6ff-5f0d-91a5-5132280a09d1",
+          "client_secret": "REDACTED",
+          "subscription_id": "be6619e1-31f6-52d3-8184-eb63f10fa183",
+          "resource_group_name": "rg-example",
+          "workspace_id": "874b8509-be45-5eba-896a-cd1026e550ab",
+          "workspace_name": "law-example",
+          "verify_ssl": true
+        },
+        "params": {
+          "query": "Heartbeat | take 5"
+        },
+        "variant": "401",
+        "data_class": "tenant",
+        "note": "Wrong client secret on purpose.",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Could not get an access token: HTTP 401: AADSTS7000215: Invalid client secret provided. Ensure the secret being sent in the request is the client secret value, not the client secret ID, for a secret added to app 'dad70caa-d6ff-5f0d-91a5-5132280a09d1'."
+        }
+      }
+    }
+  }
+}
